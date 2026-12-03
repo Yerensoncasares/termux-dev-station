@@ -1,7 +1,7 @@
 # 📱 Termux-Dev-Station: La Estación de Desarrollo Nativa Definitiva en Android
-**Un proyecto de Systemic Flow**
+**Un Proyecto de Systemic Flow**
 
-![Termux](https://img.shields.io/badge/NewTermux-000000?style=for-the-badge&logo=termux&logoColor=white)
+![NewTermux](https://img.shields.io/badge/NewTermux-000000?style=for-the-badge&logo=termux&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-34A853?style=for-the-badge&logo=android&logoColor=white)
 ![XFCE](https://img.shields.io/badge/XFCE-CC0000?style=for-the-badge&logo=xfce&logoColor=white)
 ![Vulkan](https://img.shields.io/badge/Vulkan-AC1820?style=for-the-badge&logo=vulkan&logoColor=white)
@@ -17,233 +17,251 @@
 
 <div align="center">
 
-🌐 **Idiomas disponibles / Available Languages:**
+🌐 **Available Languages / Idiomas disponibles:**
 
 [🇺🇸 English](README.md) | [🇪🇸 Español](README_ES.md) | [🇨🇳 中文](README_ZH.md) | [🇧🇷 Português](README_PT.md)
 
 </div>
 
-¡Bienvenido! Si alguna vez has querido transformar tu dispositivo Android (en modo DeX, conectado a un monitor externo o directamente en tu tablet/móvil) en una auténtica computadora de desarrollo sin necesidad de root, pesadas capas de emulación, ni scripts mágicos y oscuros, estás en el lugar correcto.
+¡Bienvenido! Si alguna vez has querido convertir tu dispositivo Android (en modo Samsung DeX, conectado a un monitor externo o directamente en tu teléfono/tablet) en una verdadera estación de ingeniería y desarrollo sin root, capas de emulación pesadas ni scripts mágicos oscuros, estás en el lugar indicado.
 
-Esta guía rompe con el mito de que necesitas instalar sistemas operativos enteros (PRoot/Chroot) para programar de verdad en un teléfono. Aquí combinamos **rendimiento nativo, editores ligeros y aceleración gráfica directa** para construir un entorno 100% estable. 
-
-La guía une lo mejor de dos mundos: **una explicación amigable, accesible y paso a paso** para que cualquier usuario comprenda qué ocurre en su dispositivo, junto con **la precisión técnica exacta**, comandos completos y scripts de automatización listos para exprimir tu hardware al máximo.
+Esta guía rompe el mito de que necesitas emular sistemas Linux completos (PRoot/Chroot) para programar software real en un teléfono. Aquí combinamos **ejecución nativa, editores ligeros y aceleración gráfica por hardware** para construir un entorno 100% estable.
 
 ---
 
 ## 💡 Filosofía del Proyecto y Transparencia
 
-He recorrido el camino de probar guías desactualizadas, emuladores lentos y scripts automáticos que instalan distribuciones de Linux enteras y terminan sobrecargando la memoria y la batería del dispositivo sin que sepas qué pasó. Esta guía es diferente: **es 100% nativa de Termux/NewTermux** y no utiliza automatizaciones a ciegas.
+Hemos pasado por tutoriales obsoletos, emuladores lentos y scripts de caja negra que instalan distribuciones Linux pesadas degradando memoria y batería sin explicación. Esta guía es diferente: **corre 100% de forma nativa en NewTermux (Zsh)** sin automatizaciones ciegas.
 
-Aquí no hay capas intermedias. Usamos el ecosistema puro de Termux para lograr el rendimiento real del hardware:
-* **Desarrollo Web y Servidores:** Entorno completo con Node.js, Python y automatizaciones visuales con Node-RED.
-* **Gamedev Nativo con Godot 4:** Creación de proyectos y exportación de paquetes APK de depuración sin salir del teléfono ni requerir un PC.
-* **Tríada de Conocimiento Offline:** Acceso instantáneo a documentación técnica (DevDocs, MDN, ArchWiki, Godot Docs) y repositorios locales de GitHub mediante RepoView sin internet.
-* **IA Autónoma Respaldada en la Nube:** Asistencia de programación en terminal impulsada por Google Gemini mediante **Antigravity CLI**, consumiendo 0 MB de memoria RAM local.
-* **Aceleración Gráfica Híbrida:** Escritorio XFCE seguro por CPU y GPU bajo demanda para aplicaciones 3D pesadas.
-* **Ocupación Menor a 7 GB:** Todo un entorno de ingeniería multidisciplinario que ocupa menos de 6.95 GB de almacenamiento base, mantenido con un script de limpieza profunda.
+No hay capas de virtualización intermedias. Aprovechamos el entorno nativo de NewTermux para extraer el máximo rendimiento:
+* **Desarrollo Web y Servidores:** Entorno completo con Node.js, Python y automatización visual con Node-RED.
+* **GameDev Nativo con Godot 4:** Compila, prueba y exporta APKs de depuración en Android directamente en el dispositivo sin PC.
+* **Triple Centro de Conocimiento Offline:** Acceso local instantáneo a documentación técnica (DevDocs, MDN, ArchWiki, Godot Docs) y repositorios locales de GitHub mediante RepoView sin internet.
+* **IA Autónoma en la Nube:** Asistencia de código instantánea en terminal con Google Gemini mediante **Antigravity CLI**, consumiendo 0 MB de RAM local en inferencia.
+* **Arquitectura Gráfica Híbrida:** Escritorio XFCE estable renderizado por CPU junto con aceleración GPU aislada bajo demanda para cargas 3D pesadas.
+* **Huella Ligera:** Selección modular de paquetes más un script de limpieza profunda para mantener el uso base por debajo de 7 GB.
 
 ---
 
 ## 🖼️ Vista Previa del Entorno
 
-Así es como luce tu estación de trabajo una vez completado el proceso y aplicada la personalización de Systemic Flow:
-
-| Escritorio XFCE (Optimizado y Moderno) | Editor de código (Code OSS) |
+| Escritorio XFCE (Moderno y Optimizado) | Editor de Código (Code OSS) |
 | :---: | :---: |
 | ![XFCE Moderno](./img/xfce-modern-desktop.png) | ![VS Code](./img/vscode-bienvenida.png) |
 
-| Godot Engine 4 (Exportación Android) | Modelado 3D (Blockbench GPU) |
+| Godot Engine 4 (Exportación Android) | IA Autónoma (Antigravity CLI) |
 | :---: | :---: |
-| ![Godot](./img/godot-project-manager.png) | ![Blockbench](./img/opencode-asistente.png) |
+| ![Godot](./img/godot-project-manager.png) | ![Antigravity CLI](./img/antigravity-cli.png) |
 
-| Automatización con Node-RED | Navegación Web Blindada (Firefox) |
+| Automatización por Eventos (Node-RED) | Navegador Web Optimizado (Firefox) |
 | :---: | :---: |
 | ![Node-RED](./img/nodered-dashboard.png) | ![Firefox](./img/firefox-navegacion.png) |
 
 ---
 
-## 📍 Índice de Contenidos
+## 📍 Tabla de Contenidos
 
-1. [⚡ Arquitectura Híbrida de Aceleración (VirGL + Vulkan + ANGLE)](#-arquitectura-híbrida-de-aceleración-virgl--vulkan--angle)
-2. [📋 Entorno y Servidor Gráfico](#-entorno-y-servidor-gráfico)
-3. [🚀 Paso Previo: Preparando la Terminal (NewTermux Recomendado)](#-paso-previo-preparando-la-terminal-newtermux-recomendado)
-4. [🛠️ Guía de Instalación Paso a Paso (Manual)](#️-guía-de-instalación-paso-a-paso-manual)
+1. [⚡ Arquitectura de Aceleración Híbrida (VirGL + Vulkan + ANGLE)](#-arquitectura-de-aceleración-híbrida-virgl--vulkan--angle)
+2. [📋 Selección de Entorno y Servidor Gráfico](#-selección-de-entorno-y-servidor-gráfico)
+3. [🚀 Paso Preliminar: Preparando NewTermux (Zsh)](#-paso-preliminar-preparando-newtermux-zsh)
+4. [🛠️ Guía de Instalación Paso a Paso](#️-guía-de-instalación-paso-a-paso)
    * [Fase 1: Preparación del Sistema Base](#fase-1-preparación-del-sistema-base)
-   * [Fase 2: Repositorios, Utilidades del Sistema y Capa de Aceleración Gráfica (VirGL)](#fase-2-repositorios-utilidades-del-sistema-y-capa-de-aceleración-gráfica-virgl)
-   * [Fase 3: Asistente de IA Autónomo (Antigravity CLI) y Configuración de Claves SSH](#fase-3-asistente-de-ia-autónomo-antigravity-cli-y-configuración-de-claves-ssh)
-   * [Fase 4: Despliegue de Node-RED y Limpieza Inteligente de Espacio](#fase-4-despliegue-de-node-red-y-limpieza-inteligente-de-espacio)
-   * [Fase 5: Instalación del Escritorio XFCE, Servidores Gráficos y Herramientas](#fase-5-instalación-del-escritorio-xfce-servidores-gráficos-y-herramientas)
-   * [Fase 6: Solución al Bloqueo de Procesos Fantasma (Android 12+)](#fase-6-solución-al-bloqueo-de-procesos-fantasma-android-12)
-   * [Fase 7: Configuración de Arranque (`xstartup` para VNC)](#fase-7-configuración-de-arranque-xstartup-para-vnc)
-   * [Fase 8: Personalización Visual, Terminal Gráfica y Despliegue de Assets](#fase-8-personalización-visual-terminal-gráfica-y-despliegue-de-assets)
-   * [Fase 9: Habilitar Aceleración GPU en Lanzadores (Opcional)](#fase-9-habilitar-aceleración-gpu-en-lanzadores-opcional)
+   * [Fase 2: Repositorios, Utilidades y Aceleración VirGL (GPU Mali)](#fase-2-repositorios-utilidades-y-aceleración-virgl-gpu-mali)
+   * [Fase 3: Agente IA Autónomo (Antigravity CLI), Claves SSH y Perfil Zsh](#fase-3-agente-ia-autónomo-antigravity-cli-claves-ssh-y-perfil-zsh)
+   * [Fase 4: Despliegue de Node-RED](#fase-4-despliegue-de-node-red)
+   * [Fase 5: Escritorio XFCE, Servidores Gráficos y Suite de Desarrollo](#fase-5-escritorio-xfce-servidores-gráficos-y-suite-de-desarrollo)
+   * [Fase 6: Solución al Phantom Process Killer (Android 12+)](#fase-6-solución-al-phantom-process-killer-android-12)
+   * [Fase 7: Configuración de Arranque VNC (`xstartup`)](#fase-7-configuración-de-arranque-vnc-xstartup)
+   * [Fase 8: Personalización Visual, Assets y Guía Visual XFCE](#fase-8-personalización-visual-assets-y-guía-visual-xfce)
+   * [Fase 9: Activar Aceleración GPU Bajo Demanda en Lanzadores (Opcional)](#fase-9-activar-aceleración-gpu-bajo-demanda-en-lanzadores-opcional)
    * [Fase 10: Suite Godot 4, Estructura Android SDK y Editor Externo Seguro](#fase-10-suite-godot-4-estructura-android-sdk-y-editor-externo-seguro)
-   * [Fase 11: Tríada de Documentación Offline (Kiwix, Web Docs y RepoView)](#fase-11-tríada-de-documentación-offline-kiwix-web-docs-y-repoview)
-5. [🕹️ Scripts de Automatización del Sistema](#️-scripts-de-automatización-del-sistema)
+   * [Fase 11: Triple Centro de Conocimiento Offline (Kiwix, Web Docs y RepoView)](#fase-11-triple-centro-de-conocimiento-offline-kiwix-web-docs-y-repoview)
+5. [🕹️ Scripts de Automatización del Sistema (Zsh)](#️-scripts-de-automatización-del-sistema-zsh)
 6. [📜 Licencia](#-licencia)
-   
----
-   
-## ⚡ Arquitectura Híbrida de Aceleración (VirGL + Vulkan + ANGLE)
-
-A diferencia de la mayoría de guías limitadas a procesadores Snapdragon (Adreno/Turnip), esta configuración habilita la **aceleración gráfica por GPU real en procesadores con GPU Mali** (MediaTek Dimensity/Helio, Exynos, Unisoc) mediante una cadena de traducción nativa. 
-
-El verdadero secreto del rendimiento de Systemic Flow radica en nuestra **arquitectura bajo demanda**:
-1. Renderizamos el entorno de escritorio por software (CPU llvmpipe) para garantizar una estabilidad absoluta, eliminando de raíz las pantallas negras y los cuelgues (errores `BadMatch`).
-2. Delegamos el procesamiento 3D a la GPU de forma aislada **solo** para las aplicaciones que lo exigen (como Godot Engine, Blockbench o Firefox).
-
-Con este método, el rendimiento se dispara, la fluidez es total y tu dispositivo se mantiene fresco (~36 °C) incluso bajo tareas pesadas.
 
 ---
 
-## 📋 Entorno y Servidor Gráfico
+## ⚡ Arquitectura de Aceleración Híbrida (VirGL + Vulkan + ANGLE)
 
-Para asegurar que tu dispositivo rinda al máximo sin devorar la memoria RAM:
+A diferencia de la mayoría de guías móviles limitadas a Qualcomm Snapdragon (Adreno/Turnip), esta configuración habilita **aceleración real por hardware en GPUs ARM Mali** (MediaTek Dimensity/Helio, Exynos, Unisoc) mediante un pipeline nativo de traducción (`VirGL` -> `ANGLE` -> `Vulkan`).
+
+La base de la estabilidad es el **aislamiento bajo demanda**:
+1. El escritorio base se renderiza por software (`CPU llvmpipe`) para lograr estabilidad total, eliminando congelamientos y pantallas negras (`BadMatch`).
+2. El renderizado 3D se delega a la GPU de forma aislada **únicamente** cuando lo solicitan aplicaciones pesadas (Godot Engine, Blockbench o Firefox).
+
+---
+
+## 📋 Selección de Entorno y Servidor Gráfico
+
+Para maximizar la batería y multitarea en dispositivos con recursos ajustados (ej. 4–8 GB de RAM):
 
 ### 1. El Escritorio: XFCE4
-* **XFCE:** Ligero, sumamente rápido y minimalista. Es el estándar de esta guía. Con nuestros paneles personalizados y el menú Whisker, ofrece una interfaz moderna consumiendo una fracción mínima de recursos.
+* **XFCE:** Ligero, rápido y modular. Combinado con perfiles de panel personalizados y `Xfwm-Gaps`, ofrece un entorno moderno con mínimo consumo de RAM.
 
-### 2. Elección del Servidor Gráfico (Display Server)
-* **X11 Nativo (`termux-x11-nightly`):** Renderizado directo en la pantalla del dispositivo mediante su app dedicada (`DISPLAY=:0`), ofreciendo la menor latencia de entrada y soporte táctil fluido. Es la opción principal recomendada.
-* **Servidor VNC (TigerVNC):** Ideal para trabajar en monitores externos sin cables conectándote a `127.0.0.1:5901`.
-
-*Instalaremos ambas opciones para que tengas total flexibilidad.*
+### 2. Servidor Gráfico
+* **X11 Nativo (`termux-x11-nightly`):** Renderizado directo en la app Termux-X11 (`DISPLAY=:0`). Menor latencia y mejor soporte táctil/stylus. Recomendado para uso diario.
+* **Servidor VNC (TigerVNC):** Ideal para acceso remoto por Wi-Fi local (`127.0.0.1:5901`) o pantallas secundarias.
 
 ---
 
-## 🚀 Paso Previo: Preparando la Terminal (NewTermux Recomendado)
+## 🚀 Paso Preliminar: Preparando NewTermux (Zsh)
 
-Para obtener la mejor experiencia visual y ergonomía al programar, recomendamos instalar **[NewTermux](https://github.com/Neo-Termux)** (o la versión oficial `arm64-v8a` de Termux desde sus Releases de GitHub):
+Esta estación está diseñada exclusivamente para **[NewTermux](https://github.com/Neo-Termux)** (`arm64-v8a`), que implementa **Zsh** con predicción/autosugerencias y resaltado de sintaxis:
 
-* **¿Por qué NewTermux?** Incorpora una interfaz táctil modernizada, una barra de teclas virtuales extendida optimizada para desarrollo, renderizado de fuentes mejorado y una estética alineada con el estilo Tokyo Night de Systemic Flow.
-* **Compatibilidad:** Mantiene el 100% de compatibilidad binaria con los repositorios y rutas estándar (`/data/data/com.termux/files/...`), por lo que todos los scripts, comandos y rutas de Godot de esta guía funcionan de forma idéntica sin cambiar nada.
+* **¿Por qué NewTermux?** Interfaz táctil modernizada, barra de teclas extra optimizada para programar, ergonomía Zsh nativa y compatibilidad total con las rutas `/data/data/com.termux/files/...`.
 
 ---
 
-## 🛠️ Guía de Instalación Paso a Paso (Manual)
+## 🛠️ Guía de Instalación Paso a Paso
 
 ### Fase 1: Preparación del Sistema Base
-Otorgamos permisos de almacenamiento, actualizamos espejos (opcional si deseas cambiar de servidor) y ponemos al día los paquetes del sistema:
+Concede permisos de almacenamiento, selecciona opcionalmente un espejo local más rápido y ejecuta `apt full-upgrade` para descargar la versión estable de los paquetes y evitar conflictos futuros:
 
-```bash
+```zsh
 termux-setup-storage
-termux-change-repo  # (Opcional: selecciona los espejos más rápidos)
-apt list --upgradable
-apt full-upgrade -y
+termux-change-repo  # (Opcional: elegir espejos locales más rápidos)
+apt update && apt full-upgrade -y
 ```
 
-### Fase 2: Repositorios, Utilidades del Sistema y Capa de Aceleración Gráfica (VirGL)
-Añadimos los repositorios comunitarios esenciales (`tur-repo`, `x11-repo`), herramientas de desarrollo, utilidades para gestión de procesos (`procps` para `killall` y `pkill`), decoraciones de terminal (`figlet`, `neofetch`), servidor Kiwix (`kiwix-tools`) y preparamos la capa de aceleración gráfica para procesadores Mali mediante ANGLE y Vulkan:
+---
 
-```bash
-pkg install tur-repo x11-repo android-tools -y
-pkg install git unzip wget curl ripgrep procps figlet neofetch kiwix-tools -y
+### Fase 2: Repositorios, Utilidades y Aceleración VirGL (GPU Mali)
+Añade repositorios comunitarios (`tur-repo`, `x11-repo`), utilidades base (incluyendo `psmisc` para `fuser` y `p7zip` para extracción sin archivos temporales) y la pila VirGL/ANGLE/Vulkan:
+
+```zsh
+pkg install tur-repo x11-repo -y
+pkg install git unzip p7zip wget curl ripgrep procps psmisc figlet neofetch kiwix-tools android-tools -y
 pkg install virglrenderer virglrenderer-android angle-android vulkan-loader-generic openssl -y
 
-# 1. Eliminar renderizadores por software conflictivos si existieran
-pkg remove '*icd-swrast' 2>/dev/null
+# 1. Eliminar rasterizadores por software en conflicto si existen
+pkg remove '*icd-swrast' 2>/dev/null || true
 
-# 2. Instalar el wrapper de Vulkan para Mesa
-wget 'https://github.com/ar37-rs/virgl-angle/releases/download/latest/mesa-vulkan-icd-wrapper_25.0.0-1_aarch64.deb'
+# 2. Instalar wrapper Vulkan Mesa ICD
+wget -q --show-progress 'https://github.com/ar37-rs/virgl-angle/releases/download/latest/mesa-vulkan-icd-wrapper_25.0.0-1_aarch64.deb'
 dpkg -i mesa-vulkan-icd-wrapper_25.0.0-1_aarch64.deb
-rm mesa-vulkan-icd-wrapper_25.0.0-1_aarch64.deb
+rm -f mesa-vulkan-icd-wrapper_25.0.0-1_aarch64.deb
 
-# 3. Instalar herramienta vgl para gestionar el arranque del servidor gráfico
-wget 'https://github.com/ar37-rs/virgl-angle/raw/refs/heads/main/vgl'
-chmod +x vgl && mv vgl $PREFIX/bin/
+# 3. Instalar utilidad vgl para gestionar el servidor VirGL
+wget -q --show-progress 'https://github.com/ar37-rs/virgl-angle/raw/refs/heads/main/vgl'
+chmod +x vgl && mv vgl "$PREFIX/bin/"
 ```
 
-### Fase 3: Asistente de IA Autónomo (Antigravity CLI) y Configuración de Claves SSH
-En lugar de agotar la memoria RAM con modelos locales lentos, desplegamos **[Antigravity CLI](https://github.com/wallentx/antigravity-cli-termux)** para asistencia de código instantánea impulsada por Gemini en la nube, junto a la autenticación automática con GitHub:
+---
+
+### Fase 3: Agente IA Autónomo (Antigravity CLI), Claves SSH y Perfil Zsh
 
 1. **Instalar dependencias glibc y desplegar Antigravity CLI:**
-   ```bash
+   ```zsh
    pkg install glibc-repo -y
    pkg install glibc ca-certificates resolv-conf -y
    curl -fsSL https://raw.githubusercontent.com/wallentx/antigravity-cli-termux/dev/install.sh | bash
    ```
 
-2. **Generar Clave SSH para GitHub:**
-   ```bash
-   # Generar clave Ed25519 (presiona Enter para aceptar la ruta por defecto)
-   ssh-keygen -t ed25519 -C "tu-correo-de-github@ejemplo.com"
-
-   # Mostrar clave pública para copiarla en GitHub (Settings > SSH and GPG keys)
+2. **Generar clave SSH de GitHub y directorio del agente:**
+   ```zsh
+   ssh-keygen -t ed25519 -C "tu-correo-github@ejemplo.com"
+   mkdir -p ~/.ssh/agent && chmod 700 ~/.ssh/agent
    cat ~/.ssh/id_ed25519.pub
    ```
 
-3. **Configurar Entorno de Inicio (`~/.bashrc`):**
-   Configura un archivo de inicio limpio con persistencia del agente SSH, alias de GPU bajo demanda, colores True Color y límites de seguridad de memoria:
-```bash
-cat << 'EOF' > ~/.bashrc
-# Configuración de Idioma / Localización
-export LANG=es_ES.UTF-8
-export LANGUAGE=es_ES.UTF-8
-export LC_ALL=C.UTF-8
+3. **Configurar entorno de inicio (`~/.zshrc`):**
+   * **Guardia interactiva:** Evita que `clear`/`figlet`/`neofetch` rompan scripts no interactivos.
+   * **Agente SSH único persistente:** Reutiliza un solo socket en `~/.ssh/agent/env` sin duplicar procesos por pestaña.
+   * **Locale neutral:** Respeta el idioma que elijas (`es_ES.UTF-8`, `en_US.UTF-8`, `zh_CN.UTF-8`, `pt_BR.UTF-8`, o `C.UTF-8`) sin forzar `LC_ALL=C.UTF-8` (que dejaba menús de XFCE a medio traducir).
 
-# Alias para habilitar GPU bajo demanda en apps 3D (ej: gpu godot)
+```zsh
+cat << 'EOF' > ~/.zshrc
+# Salir si la shell no es interactiva
+[[ $- != *i* ]] && return
+
+# Localización: ajusta a tu idioma preferido (es_ES.UTF-8, en_US.UTF-8, zh_CN.UTF-8, pt_BR.UTF-8)
+export LANG="${LANG:-es_ES.UTF-8}"
+export LANGUAGE="${LANGUAGE:-$LANG}"
+export LC_CTYPE="C.UTF-8"
+
+# Alias GPU bajo demanda para apps 3D pesadas (ej. gpu godot)
 alias gpu='env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410'
 
-# Red de seguridad monoproceso para Firefox (evita cierres por falta de RAM)
+# Protección global de proceso único en Firefox (evita cierres del LMK de Android)
 export MOZ_FORCE_DISABLE_E10S=1
 
-# Limitar memoria del recolector de basura de Node.js a 512 MB
+# Limitar memoria heap de Node.js a 512MB
 export NODE_OPTIONS="--max-old-space-size=512"
 
-# Autoarranque del agente SSH
-eval "$(ssh-agent -s)" >/dev/null 2>&1
-ssh-add ~/.ssh/id_ed25519 >/dev/null 2>&1
+# Agente SSH persistente único
+mkdir -p "$HOME/.ssh/agent" && chmod 700 "$HOME/.ssh/agent"
+SSH_ENV="$HOME/.ssh/agent/env"
+start_ssh_agent() {
+  ssh-agent -s | sed 's/^echo/#echo/' > "$SSH_ENV"
+  chmod 600 "$SSH_ENV"
+  . "$SSH_ENV" >/dev/null
+  ssh-add "$HOME/.ssh/id_ed25519" >/dev/null 2>&1
+}
+if [ -f "$SSH_ENV" ]; then
+  . "$SSH_ENV" >/dev/null
+  kill -0 "$SSH_AGENT_PID" 2>/dev/null || start_ssh_agent
+else
+  start_ssh_agent
+fi
 
-# Soporte True Color de 24 bits para Starship
+# Soporte True Color de 24 bits
 export COLORTERM=truecolor
 export TERM=xterm-256color
 
-eval "$(starship init bash)"
-alias ls="lsd"
+command -v lsd >/dev/null 2>&1 && alias ls="lsd"
 
 clear
-echo 'Systemic Flow Dev Station' | figlet 2>/dev/null || echo 'Termux Dev Station'
+echo 'Systemic Flow Dev Station' | figlet 2>/dev/null || echo 'NewTermux Dev Station'
 neofetch 2>/dev/null || true
+
+# Plugins Zsh de NewTermux (si están instalados)
+[ -f ~/.zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ] && source ~/.zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+[ -f ~/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && source ~/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 EOF
-source ~/.bashrc
+source ~/.zshrc
 ```
 
-### Fase 4: Despliegue de Node-RED y Limpieza Inteligente de Espacio
-Instalamos la plataforma liviana de automatización por eventos (Node-RED) y realizamos una rutina de limpieza profunda:
+---
 
-```bash
-curl -o termux-nodered-native.sh 'https://raw.githubusercontent.com/Yerensoncasares/termux-dev-station/main/termux-nodered-native.sh'
+### Fase 4: Despliegue de Node-RED
+Despliega la plataforma de automatización nativa (Node-RED) y limpia la caché de npm:
+
+```zsh
+curl -fsSL -o termux-nodered-native.sh 'https://raw.githubusercontent.com/Yerensoncasares/termux-dev-station/main/termux-nodered-native.sh'
 chmod +x termux-nodered-native.sh
 bash termux-nodered-native.sh
-
-# Rutina de limpieza de almacenamiento
-npm cache clean --force && pip cache purge 2>/dev/null
-pkg clean && apt autoremove --purge -y
-rm -rf $PREFIX/tmp/*
+npm cache clean --force 2>/dev/null || true
 ```
 
-### Fase 5: Instalación del Escritorio XFCE, Servidores Gráficos y Herramientas
-Instalamos el entorno gráfico XFCE4, los servidores de visualización (`TigerVNC` y `termux-x11-nightly`), RepoView y la suite de desarrollo nativa (PulseAudio es resuelto automáticamente por XFCE):
+---
 
-```bash
-# Entorno XFCE ultraligero y aplicaciones básicas
-pkg install xfce4 xfce4-goodies thunar htop xfce4-places-plugin picom geany qgit audacity mtpaint -y 
+### Fase 5: Escritorio XFCE, Servidores Gráficos y Suite de Desarrollo
+Las herramientas base se separan de las aplicaciones gráficas opcionales para mantener el almacenamiento por debajo de 7 GB:
 
-# Servidores gráficos y herramientas de sistema
-pkg install tigervnc termux-x11-nightly -y  # Servidor X11 nativo de alta fluidez
+```zsh
+# 1. Escritorio XFCE ligero, compositor y servidores gráficos
+pkg install xfce4 xfce4-goodies xfce4-panel-profiles thunar htop xfce4-places-plugin picom -y
+pkg install tigervnc termux-x11-nightly -y
 
-# Aplicaciones de desarrollo nativas (Node.js ya fue instalado por Node-RED)
+# 2. Aplicaciones nativas de desarrollo
 pkg install python code-oss godot firefox -y
 
-# Instalar RepoView globalmente para navegación offline de GitHub
+# 3. Instalar RepoView globalmente para navegación GitHub offline
 npm install -g repoview
+
+# 4. (Opcional) Aplicaciones gráficas adicionales
+# pkg install gimp audacity mtpaint -y
+
+# 5. Limpiar caché DESPUÉS de instalar todos los paquetes pesados
+pkg clean && apt autoremove --purge -y
 ```
 
-### Fase 6: Solución al Bloqueo de Procesos Fantasma (Android 12+)
-Para evitar que Android mate tus procesos en segundo plano al cambiar de app, utiliza ADB Inalámbrico desde Opciones de Desarrollador:
+---
 
-```bash
+### Fase 6: Solución al Phantom Process Killer (Android 12+)
+Evita que Android cierre servicios en segundo plano al cambiar de app (ejecutar por Depuración Inalámbrica / ADB):
+
+```zsh
 adb pair 192.168.xxx.xxx:xxxxx
 adb connect 192.168.xxx.xxx:xxxxx
 adb shell "/system/bin/device_config set_sync_disabled_for_tests persistent"
@@ -251,21 +269,20 @@ adb shell "/system/bin/device_config put activity_manager max_phantom_processes 
 adb shell settings put global settings_enable_monitor_phantom_procs false
 ```
 
-### Fase 7: Configuración de Arranque (`xstartup` para VNC)
-Si decides usar VNC, configura tu archivo de inicio `~/.vnc/xstartup`:
+---
 
-1. Inicializa el servidor VNC para generar la estructura:
-   ```bash
-   vncserver && vncserver -kill :1
-   ```
-2. Edita `~/.vnc/xstartup`:
-```bash
+### Fase 7: Configuración de Arranque VNC (`xstartup`)
+Para sesiones TigerVNC (`vnc-on`), inicializa `~/.vnc/xstartup`:
+
+```zsh
+vncserver && vncserver -kill :1
+
 cat << 'EOF' > ~/.vnc/xstartup
 #!/data/data/com.termux/files/usr/bin/sh
 
 export localhost="no"
 
-# Forzar renderizado por software para estabilidad del escritorio
+# Forzar renderizado por software para estabilidad base del escritorio
 export LIBGL_ALWAYS_SOFTWARE=1
 export GALLIUM_DRIVER=llvmpipe
 export DISPLAY=:1
@@ -273,96 +290,162 @@ export DISPLAY=:1
 xset s off &
 xset -dpms &
 
-# Localización y variables temporales
-export LANG=es_ES.UTF-8
-export LANGUAGE=es_ES.UTF-8
-export LC_ALL=C.UTF-8
-export TMPDIR=/data/data/com.termux/files/usr/tmp
-export XDG_RUNTIME_DIR=${TMPDIR}
+# Heredar idioma del usuario y rutas de ejecución
+export LANG="${LANG:-es_ES.UTF-8}"
+export LANGUAGE="${LANGUAGE:-$LANG}"
+export LC_CTYPE="C.UTF-8"
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+export XDG_RUNTIME_DIR="${TMPDIR}"
 
-# Cargar recursos y lanzar sesión XFCE
-[ -r $HOME/.Xresources ] && xrdb $HOME/.Xresources
-dbus-launch --exit-with-session startxfce4
+[ -r "$HOME/.Xresources" ] && xrdb "$HOME/.Xresources"
+exec dbus-launch --exit-with-session startxfce4
 EOF
 chmod +x ~/.vnc/xstartup
 ```
 
 ---
 
-### Fase 8: Personalización Visual, Terminal Gráfica y Despliegue de Assets
-Equipamos el escritorio con tipografía Tokyo Night, animaciones suaves con Picom, fuentes Nerd Fonts sincronizadas y lanzadores personalizados:
+### Fase 8: Personalización Visual, Assets y Guía Visual XFCE
 
-#### 1. Temas Base y Starship Prompt
-```bash
-# 1. Utilidades base, fuentes y temas
-pkg install arc-gtk-theme papirus-icon-theme starship lsd fontconfig-utils -y
-
-# 2. Configuración de terminal (Starship preset Tokyo Night)
-mkdir -p ~/.config
-starship preset tokyo-night -o ~/.config/starship.toml
-
-# 3. Asegurar que la terminal gráfica de XFCE lea el ~/.bashrc
-echo '[ -f ~/.bashrc ] && . ~/.bashrc' >> ~/.bash_profile
+#### 1. Temas Base y Fuentes
+```zsh
+pkg install arc-gtk-theme papirus-icon-theme lsd fontconfig-utils -y
 ```
 
-#### 2. Despliegue de Assets v1.0.2 (Temas, Iconos, Configuraciones y Suite de Apps)
-Descargamos el paquete oficial de Systemic Flow v1.0.2, desplegamos las configuraciones visuales completas (paneles XFCE, Picom, GTK, iconos y lanzadores) y eliminamos los temporales:
-
-```bash
-# 1. Limpieza preventiva y descarga del paquete v1.0.2
+#### 2. Despliegue Automatizado de Assets (v1.0.2)
+```zsh
 rm -rf ~/.fonts ~/.themes ~/.icons ~/assets.zip.001 ~/assets
-curl -L -o ~/assets.zip.001 "https://github.com/Yerensoncasares/termux-dev-station/releases/download/V1.0.2/assets.zip.001"
+curl -fL -o ~/assets.zip.001 "https://github.com/Yerensoncasares/termux-dev-station/releases/download/V1.0.2/assets.zip.001"
+unzip -qo ~/assets.zip.001 -d ~/ && rm -f ~/assets.zip.001
 
-# 2. Extraer paquete en el directorio raíz (genera automáticamente ~/assets/)
-unzip -qo ~/assets.zip.001 -d ~/ && rm ~/assets.zip.001
-
-# 3. Desplegar temas, fuentes e iconos base
 cp -rf ~/assets/.icons ~/assets/.themes ~/assets/.fonts ~/
 fc-cache -fv
 
-# 4. Desplegar iconos personalizados de aplicaciones
-mkdir -p ~/.local/share/icons
+mkdir -p ~/.local/share/icons ~/.config ~/.local/share/applications
 cp -rf ~/assets/icons/* ~/.local/share/icons/ 2>/dev/null || true
-
-# 5. Copiar configuraciones completas (xfce4, gtk-3.0, picom, autostart, terminalrc)
-mkdir -p ~/.config
 cp -rf ~/assets/config/* ~/.config/
-
-# 6. Instalar lanzadores (Blockbench, DevDocs, Kiwix, Python Docs, RepoView)
-mkdir -p ~/.local/share/applications
 cp -rf ~/assets/applications/* ~/.local/share/applications/ 2>/dev/null || true
 update-desktop-database ~/.local/share/applications/ 2>/dev/null || true
 
-# 7. Mover módulos de servidor e interfaz (Python UI y Kiwix UI) a $HOME
-cp -rf ~/assets/docs/mi_kiwix_ui ~/assets/docs/mi_ui_python ~/
-
-# 8. Desplegar repositorios locales para RepoView
-mkdir -p ~/storage/downloads/repos
-cp -rf ~/assets/repos/* ~/storage/downloads/repos/ 2>/dev/null || true
-
-# 9. Eliminar carpeta temporal extraída
+cp -rf ~/assets/docs/mi_kiwix_ui ~/assets/docs/mi_ui_python ~/ 2>/dev/null || true
 rm -rf ~/assets
 
-# 10. Desactivar compositor de XFCE (para que Picom tome el control)
+# Desactivar compositor nativo de XFCE para que Picom no crashee
+XFWM4_XML="$HOME/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml"
+[ -f "$XFWM4_XML" ] && sed -i 's/name="use_compositing" type="bool" value="true"/name="use_compositing" type="bool" value="false"/' "$XFWM4_XML"
 xfconf-query -c xfwm4 -p /general/use_compositing -s false 2>/dev/null || true
 
-# 11. Integración en ~/.bashrc
-source ~/.bashrc
+# Corregir sintaxis :c obsoleta en Picom v12+
+[ -f ~/.config/picom/picom.conf ] && sed -i 's/_GTK_FRAME_EXTENTS@:c/_GTK_FRAME_EXTENTS@/' ~/.config/picom/picom.conf
+source ~/.zshrc
 ```
 
-#### 3. Perfil de Blindaje de Memoria para Firefox (`user.js`)
-Para evitar picos de memoria que activen el Low Memory Killer (LMK) de Android al navegar en sitios pesados o DevDocs, inyectamos límites de memoria estrictos en Firefox:
+#### 3. Guía Visual de Personalización XFCE (Paso a Paso con Capturas)
 
-```bash
-for profile in ~/.mozilla/firefox/*.default* ~/.mozilla/firefox/*.default-release*; do
+<details>
+<summary><strong>Etapa A: Apariencia Base — Tema GTK, Iconos y Fuentes (Capturas 01–06)</strong></summary>
+
+1. Desde el escritorio XFCE predeterminado, abre **Aplicaciones > Configuración > Gestor de configuración**:
+   ![Escritorio XFCE predeterminado](./img/01-xfce-default-desktop.png)
+   ![Abrir Gestor de configuración](./img/02-menu-settings-manager.png)
+2. Entra en **Apariencia**:
+   ![Icono Apariencia](./img/03-settings-appearance-hover.png)
+3. En **Style**, selecciona **Arc-Dark**:
+   ![Seleccionar Arc-Dark](./img/04-appearance-style-arc-dark.png)
+4. En **Icons**, selecciona **Papirus**:
+   ![Seleccionar iconos Papirus](./img/05-appearance-icons-papirus.png)
+5. En **Fonts**, elige **Fira Code Regular** (Tamaño `10`, DPI `96`):
+   ![Seleccionar fuente Fira Code](./img/06-appearance-fonts-fira-code.png)
+
+</details>
+
+<details>
+<summary><strong>Etapa B: Gestor de Ventanas — Xfwm-Gaps y Botones (Capturas 07–09)</strong></summary>
+
+1. Abre **Gestor de ventanas** desde Configuración:
+   ![Icono Gestor de ventanas](./img/07-settings-window-manager-hover.png)
+   ![Estilo predeterminado](./img/08-window-manager-default-style.png)
+2. Selecciona **Xfwm-Gaps**, fuente de título **Fira Code SemiBold (9)** y alineación **Center**:
+   ![Estilo Xfwm-Gaps aplicado](./img/09-window-manager-xfwm-gaps.png)
+
+</details>
+
+<details>
+<summary><strong>Etapa C: Ajuste del Puntero y Tema de Cursor (Capturas 10–13)</strong></summary>
+
+1. Abre **Ratón y panel táctil**:
+   ![Icono Ratón y panel táctil](./img/10-settings-mouse-touchpad-hover.png)
+2. En **Lorie mouse**, ajusta **Acceleration** de `2.0` a **`4.0`** y **Sensitivity** de `4 px` a **`1 px`**:
+   ![Velocidad predeterminada Lorie mouse](./img/11-mouse-lorie-default-speed.png)
+   ![Velocidad ajustada Lorie mouse](./img/12-mouse-lorie-tuned-speed.png)
+3. En **Theme**, elige **Moga-Candy-Purple** (tamaño `16`):
+   ![Cursor Moga-Candy-Purple](./img/13-mouse-cursor-moga-candy-purple.png)
+
+</details>
+
+<details>
+<summary><strong>Etapa D: Importar el Perfil del Panel con Thunar (Capturas 14–29)</strong></summary>
+
+1. Abre **Perfiles de paneles**:
+   ![Icono Perfiles de paneles](./img/14-settings-panel-profiles-hover.png)
+   ![Lista de perfiles de panel](./img/15-panel-profiles-layouts-list.png)
+2. Abre **Home** en Thunar y activa **View > Show Hidden Files** (`Ctrl+H`):
+   ![Abrir carpeta Home](./img/16-desktop-open-home-thunar.png)
+   ![Mostrar archivos ocultos](./img/17-thunar-show-hidden-files.png)
+3. Ve a `~/.config/xfce4/panel/` y copia `panel.tar.bz2` a `$HOME`:
+   ![Seleccionar .config](./img/18-thunar-select-dot-config.png)
+   ![Seleccionar xfce4](./img/19-thunar-select-xfce4-config.png)
+   ![Seleccionar carpeta panel](./img/20-thunar-select-panel-folder.png)
+   ![Copiar panel.tar.bz2](./img/21-thunar-copy-panel-archive.png)
+   ![Ir a Home](./img/22-thunar-panel-tar-bz2-home-btn.png)
+   ![Pegar en Home](./img/23-thunar-paste-panel-in-home.png)
+   ![Archivo listo en Home](./img/24-thunar-panel-archive-in-home.png)
+4. En **Panel Profiles**, pulsa **Import**, selecciona `panel.tar.bz2`, ponle nombre y pulsa **Apply Configuration**:
+   ![Botón Importar](./img/25-panel-profiles-import-button.png)
+   ![Seleccionar panel.tar.bz2](./img/26-panel-profiles-select-tar-bz2.png)
+   ![Nombrar configuración](./img/27-panel-profiles-save-backup-name.png)
+   ![Botón Aplicar](./img/28-panel-profiles-apply-button.png)
+   ![Confirmar y ver barra superior](./img/29-panel-profiles-confirm-apply.png)
+
+</details>
+
+<details>
+<summary><strong>Etapa E: Áreas de Trabajo y Autostart de Picom (Capturas 30–35)</strong></summary>
+
+1. Abre **Áreas de trabajo** y renombra los 4 escritorios (`1`, `2`, `3`, `4`):
+   ![Icono Áreas de trabajo](./img/30-settings-workspaces-hover.png)
+   ![Renombrar escritorios](./img/31-workspaces-rename-layout.png)
+2. Abre **Sesión e inicio > Application Autostart** y verifica **Picom**, `xfce4-notifyd` y servicios de llaves:
+   ![Icono Sesión e inicio](./img/32-settings-session-startup-hover.png)
+   ![Pestaña Application Autostart](./img/33-session-startup-autostart-tab.png)
+   ![Picom y Notifyd activados](./img/34-session-autostart-picom-notifyd.png)
+   ![Servicios en segundo plano](./img/35-session-autostart-services-list.png)
+
+</details>
+
+<details>
+<summary><strong>Etapa F: Fondo de Pantalla e Iconos Limpios (Capturas 36–39)</strong></summary>
+
+1. Abre **Escritorio > Background**, cambia **Folder** a **Other...** y elige tu fondo:
+   ![Icono Escritorio](./img/36-settings-desktop-hover.png)
+   ![Seleccionar carpeta de fondo](./img/37-desktop-background-select-other.png)
+   ![Fondo personalizado aplicado](./img/38-desktop-custom-wallpaper-applied.png)
+2. En **File/Launcher Icons**, desmarca **Home**, **File System**, **Trash** y **Devices**:
+   ![Ocultar iconos del escritorio](./img/39-desktop-hide-default-icons.png)
+
+</details>
+
+#### 4. Escudo de Memoria para Firefox (`user.js`)
+```zsh
+for profile in ~/.mozilla/firefox/*.default*(N) ~/.mozilla/firefox/*.default-release*(N); do
   if [ -d "$profile" ]; then
     cat << 'EOF' > "$profile/user.js"
-// === BLINDAJE DE MEMORIA SYSTEMIC FLOW ===
+// === SYSTEMIC FLOW MEMORY SHIELD ===
 user_pref("browser.cache.memory.enable", true);
-user_pref("browser.cache.memory.capacity", 32768); // Limitar caché en RAM a 32MB
-user_pref("browser.sessionhistory.max_total_viewers", 1); // Desactivar bfcache
+user_pref("browser.cache.memory.capacity", 32768);
+user_pref("browser.sessionhistory.max_total_viewers", 1);
 user_pref("browser.sessionhistory.max_entries", 10);
-user_pref("browser.tabs.unloadOnLowMemory", true); // Suspender pestañas inactivas
+user_pref("browser.tabs.unloadOnLowMemory", true);
 user_pref("media.memory_cache_max_size", 16384);
 user_pref("extensions.pocket.enabled", false);
 user_pref("toolkit.telemetry.enabled", false);
@@ -375,393 +458,367 @@ done
 
 ---
 
-### Fase 9: Habilitar Aceleración GPU en Lanzadores (Opcional)
-Nuestra arquitectura renderiza la interfaz por software por defecto para máxima estabilidad, pero puedes habilitar la GPU bajo demanda para aplicaciones pesadas:
+### Fase 9: Activar Aceleración GPU Bajo Demanda en Lanzadores (Opcional)
+Edita los lanzadores desde el Menú Whisker (Clic derecho > **Edit Application**):
 
-* **Code-OSS (VS Code):** Renderizado **por software** (`LIBGL_ALWAYS_SOFTWARE=1`) para evitar errores de Electron.
-* **Firefox y Godot Engine:** Utilizan la **GPU bajo demanda** (`GALLIUM_DRIVER=virpipe`) para respuesta 3D fluida.
-
-Para abrirlos directamente desde el Menú Whisker o el Panel inferior (clic derecho > **Editar aplicación**):
-
-* **Code-OSS:** `env LIBGL_ALWAYS_SOFTWARE=1 /data/data/com.termux/files/usr/bin/code-oss %F`
-* **Firefox:** `env MOZ_FORCE_DISABLE_E10S=1 -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410 firefox --single-process %u`
-* **Godot Engine:** `env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410 godot %u`
+* **Code-OSS (Software rendering para estabilidad de Electron):**
+  `env LIBGL_ALWAYS_SOFTWARE=1 code-oss %F`
+* **Firefox (GPU VirGL bajo demanda + proceso único):**
+  `env MOZ_FORCE_DISABLE_E10S=1 -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410 firefox --single-process %u`
+* **Godot Engine (GPU VirGL bajo demanda):**
+  `env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410 godot %u`
 
 ---
 
 ### Fase 10: Suite Godot 4, Estructura Android SDK y Editor Externo Seguro
 
-Godot en Termux no requiere descargar el SDK completo oficial de Google (cuyos binarios son exclusivos de x86_64). Únicamente valida una estructura de directorios estándar y las utilidades nativas de depuración y firma.
-
-> **Nota Técnica:** Al instalar `apksigner`, Termux resuelve e instala automáticamente **Java 21 OpenJDK** (`openjdk-21`) como dependencia directa.
+> **Nota Técnica:** Instalar `apksigner` descarga automáticamente **Java 21 OpenJDK** (`openjdk-21`). `android-tools` ya fue instalado en la Fase 2.
 
 #### 1. Preparar Herramientas y Enlaces Simbólicos
-```bash
-# 1. Instalar herramientas de Android (incluye automáticamente Java 21)
-pkg install android-tools apksigner -y
+```zsh
+pkg install apksigner -y
 
-# 2. Crear carpetas requeridas por la interfaz de Godot
-mkdir -p ~/android-sdk/platform-tools
-mkdir -p ~/android-sdk/build-tools/36.0.0
-mkdir -p ~/.local/share/godot/keystores
+mkdir -p ~/android-sdk/platform-tools ~/android-sdk/build-tools/36.0.0 ~/.local/share/godot/keystores
 
-# 3. Enlazar adb a la carpeta platform-tools
-ln -sf $(which adb) ~/android-sdk/platform-tools/adb
+ln -sf "$(command -v adb)" ~/android-sdk/platform-tools/adb
+ln -sf "$(command -v apksigner)" ~/android-sdk/build-tools/36.0.0/apksigner
 
-# 4. Enlazar apksigner a la carpeta build-tools
-ln -sf $(which apksigner) ~/android-sdk/build-tools/36.0.0/apksigner
-
-# 5. Generar Debug Keystore
 if [ ! -f ~/.local/share/godot/keystores/debug.keystore ]; then
-    keytool -genkey -v -keystore ~/.local/share/godot/keystores/debug.keystore \
-      -storepass android -alias androiddebugkey -keypass android -keyalg RSA \
-      -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+  keytool -genkey -v -keystore ~/.local/share/godot/keystores/debug.keystore \
+    -storepass android -alias androiddebugkey -keypass android -keyalg RSA \
+    -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 fi
 ```
 
-#### 2. Crear Wrapper Seguro para Code-OSS en Godot
-Como Godot corre con GPU activa (`GALLIUM_DRIVER=virpipe`), cualquier subproceso hijo hereda esta variable. Las aplicaciones Electron (Code-OSS) crashean al heredar VirGL. Creamos un wrapper permanente:
-
-```bash
-cat << 'EOF' > $PREFIX/bin/code-oss-safe
+#### 2. Wrapper Seguro de Code-OSS para Godot
+```zsh
+cat << 'EOF' > "$PREFIX/bin/code-oss-safe"
 #!/data/data/com.termux/files/usr/bin/sh
 unset GALLIUM_DRIVER
 unset MESA_GL_VERSION_OVERRIDE
 unset MESA_GLSL_VERSION_OVERRIDE
 export LIBGL_ALWAYS_SOFTWARE=1
-exec $PREFIX/bin/code-oss "$@"
+exec "$PREFIX/bin/code-oss" "$@"
 EOF
-chmod +x $PREFIX/bin/code-oss-safe
+chmod +x "$PREFIX/bin/code-oss-safe"
 ```
 
-#### 3. Configurar Rutas en el Editor de Godot
-Abre Godot (`gpu godot`), ve a **Editor > Configuración del Editor > Exportar > Android** e ingresa las rutas exactas:
+#### 3. Configurar Rutas en Godot Engine
+Abre Godot (`gpu godot`), ve a **Editor > Editor Settings > Export > Android**:
+* **Java SDK Path:** `$PREFIX/lib/jvm/java-21-openjdk` (normalmente `/data/data/com.termux/files/usr/lib/jvm/java-21-openjdk`)
+* **Android SDK Path:** `$HOME/android-sdk`
+* **Debug Keystore:** `$HOME/.local/share/godot/keystores/debug.keystore`
+* **Debug Keystore User:** `androiddebugkey`
+* **Debug Keystore Password:** `android`
 
-* **Java SDK Path:** `/data/data/com.termux/files/usr/lib/jvm/java-21-openjdk`
-* **Android SDK Path:** `/data/data/com.termux/files/home/android-sdk`
-* **Debug Keystore:** `/data/data/com.termux/files/home/.local/share/godot/keystores/debug.keystore`
-* **Usuario Debug Keystore:** `androiddebugkey`
-* **Contraseña Debug Keystore:** `android`
-
-*(Opcional: En **Editor de Texto > Externo**, define la ruta en `/data/data/com.termux/files/usr/bin/code-oss-safe` y las banderas en `{project} --goto {file}:{line}:{col}`)*.
-
----
-
-### Fase 11: Tríada de Documentación Offline (Kiwix, Web Docs y RepoView)
-
-Para lograr independencia total de internet y evitar información no verificada en la web abierta, la estación integra tres motores locales de documentación y código:
-
-1. **Biblioteca Kiwix (`kiwix.zip.*`):** Paquete de 8 partes con archivos `.zim` que contienen la **ArchWiki** completa, documentación de Termux, cursos de FreeCodeCamp, Bootstrap y libros universitarios de LibreTexts (matemáticas e ingeniería).
-2. **Suite Web y Libros (`python.zip.*`):** Paquete de 3 partes con sitios web completos preparados para navegación local: la biblia web de **MDN**, documentación oficial de **Godot**, tutoriales interactivos de **learn-gdscript** y la biblioteca de **librosgratis.dev**.
-3. **Repositorios Locales RepoView (`repos/`):** Visor completo tipo GitHub en local con vista previa de Markdown, diffs y árbol de archivos.
+*(Opcional: En **Text Editor > External**, configura Exec Path en `$PREFIX/bin/code-oss-safe` y Exec Flags en `{project} --goto {file}:{line}:{col}`.)*
 
 ---
 
-#### 📥 1. Descarga Directa por Terminal (Opcional)
-Puedes descargar todas las partes divididas directamente a tu carpeta de descargas sin abrir el navegador:
+### Fase 11: Triple Centro de Conocimiento Offline (Kiwix, Web Docs y RepoView)
 
-```bash
+1. **Biblioteca Kiwix (`kiwix.zip.*`, 8 partes):** Archivos `.zim` (ArchWiki, Termux Wiki, FreeCodeCamp, Bootstrap, LibreTexts).
+2. **Suite Web y Libros (`python.zip.*`, 3 partes):** MDN Web Docs, Godot Docs, `learn-gdscript` y `librosgratis.dev`.
+3. **Repositorios RepoView (`repos.zip.*`, 5 partes):** Navegador offline local estilo GitHub.
+
+#### 1. Descargar Archivos Divididos
+```zsh
 cd ~/storage/downloads
 BASE_URL="https://github.com/Yerensoncasares/termux-dev-station/releases/download/V1.0.2"
 
-# Descargar las 3 partes de Python / Web Docs
 for p in 001 002 003; do
   wget -c --show-progress "$BASE_URL/python.zip.$p"
 done
 
-# Descargar las 8 partes de Kiwix
+for r in 001 002 003 004 005; do
+  wget -c --show-progress "$BASE_URL/repos.zip.$r"
+done
+
 for k in 001 002 003 004 005 006 007 008; do
   wget -c --show-progress "$BASE_URL/kiwix.zip.$k"
 done
 ```
 
----
-
-#### 📦 2. Reconstrucción y Extracción de Paquetes
-Una vez descargadas las partes, únelas y extráelas en un solo paso mediante `cat`:
-
-```bash
+#### 2. Extracción Eficiente sin Archivos Temporales
+```zsh
 cd ~/storage/downloads
 
-# 1. Unir y extraer la Biblioteca Kiwix (8 partes -> Descargas/kiwix/)
-cat kiwix.zip.* > kiwix_temp.zip
-unzip -qo kiwix_temp.zip -d ~/storage/downloads/
-rm kiwix_temp.zip
-
-# 2. Unir y extraer la Suite Web / Libros (3 partes -> Descargas/python/)
-cat python.zip.* > python_temp.zip
-unzip -qo python_temp.zip -d ~/storage/downloads/
-rm python_temp.zip
+7z x kiwix.zip.001 -o"$HOME/storage/downloads/" && rm -f kiwix.zip.*
+7z x python.zip.001 -o"$HOME/storage/downloads/" && rm -f python.zip.*
+7z x repos.zip.001 -o"$HOME/storage/downloads/" && rm -f repos.zip.*
 ```
 
-> **Nota:** No es necesario crear subcarpetas manualmente; cada archivo comprimido genera automáticamente sus directorios raíz (`kiwix/` y `python/`). Si deseas ahorrar espacio, puedes eliminar los archivos divididos `.zip.001`, `.zip.002`, etc., una vez extraídos.
+> **Nota:** No crees subcarpetas manualmente; los archivos se extraen directamente en `kiwix/`, `python/` y `repos/`.
+
+#### 3. Acceso a los Motores Offline
+* **Desde el Menú XFCE:** `Kiwix Docs Offline` (`:8080`), `Web & Godot Docs Offline` (`:8081`), o `RepoView Offline` (`:8082`).
+* **Desde la Terminal:** `Kw`, `Py`, o `Rp`.
 
 ---
 
-#### 🚀 3. Acceso a las Bibliotecas
-* **Desde el Escritorio XFCE:** Puedes abrir cualquiera de los centros de documentación con un solo clic desde el Menú Whisker:
-  * **Kiwix Docs Offline** ➔ Abre Kiwix en el puerto 8080.
-  * **Web & Godot Docs Offline** ➔ Abre el servidor de documentación Python en el puerto 8081.
-  * **RepoView Offline** ➔ Abre el navegador local de repositorios en el puerto 8082.
-* **Desde la Terminal:** 
-  * `Kw`: Inicia Kiwix (`http://localhost:8080`).
-  * `Py`: Inicia Servidor de Docs Python (`http://localhost:8081`).
-  * `Rp`: Inicia sesión de RepoView (`http://localhost:8082`).
+## 🕹️ Scripts de Automatización del Sistema (Zsh)
 
----
+Todos los scripts residen en `$PREFIX/bin/` y se ejecutan con **Zsh**.
 
-## 🕹️ Scripts de Automatización del Sistema
-
-Todos los scripts residen en `$PREFIX/bin/` para ser invocados directamente desde cualquier terminal.
-
-### 1. Script de Actualización del Sistema (`up`)
-```bash
-cat << 'EOF' > $PREFIX/bin/up
-#!/data/data/com.termux/files/usr/bin/bash
+### 1. Actualización del Sistema (`up`)
+```zsh
+cat << 'EOF' > "$PREFIX/bin/up"
+#!/data/data/com.termux/files/usr/bin/zsh
+set -e
+apt update
 apt list --upgradable
-yes | pkg update && pkg upgrade -y
+apt full-upgrade -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold"
 EOF
-chmod +x $PREFIX/bin/up
+chmod +x "$PREFIX/bin/up"
 ```
 
-### 2. Script de Encendido Gráfico X11 Nativo (`on`)
-```bash
-cat << 'EOF' > $PREFIX/bin/on
-#!/data/data/com.termux/files/usr/bin/bash
+### 2. Arranque Gráfico X11 Nativo (`on`)
+```zsh
+cat << 'EOF' > "$PREFIX/bin/on"
+#!/data/data/com.termux/files/usr/bin/zsh
+
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+
+cleanup_graphics() {
+  vgl q 2>/dev/null || true
+  pkill -TERM -f virgl 2>/dev/null || true
+  pkill -TERM -f picom 2>/dev/null || true
+}
+trap cleanup_graphics EXIT
 
 termux-wake-lock
-am force-stop com.termux.x11 2>/dev/null
-pkill -9 -f termux-x11 2>/dev/null
-vgl q 2>/dev/null
-pkill -9 -f virgl 2>/dev/null
-pkill -9 -f picom 2>/dev/null
+am force-stop com.termux.x11 2>/dev/null || true
+pkill -TERM -f termux-x11 2>/dev/null || true
+cleanup_graphics
 sleep 1
+pkill -9 -f termux-x11 2>/dev/null || true
+pkill -9 -f virgl 2>/dev/null || true
 
-TMPDIR=/data/data/com.termux/files/usr/tmp
 rm -rf "$TMPDIR"/.X11-unix/X* "$TMPDIR"/dbus-* "$TMPDIR"/pulse-* "$HOME"/.cache/sessions/*
 
-# Levantar servidor gráfico en modo Vulkan
 vgl angle=vulkan &
 sleep 2
 
-# Iniciar X11 y la app de Android
 export DISPLAY=:0
 termux-x11 :0 -ac &
 sleep 2
-am start --user 0 -n com.termux.x11/.MainActivity >/dev/null 2>&1
+am start --user 0 -n com.termux.x11/.MainActivity >/dev/null 2>&1 || true
 
-# Configuración de audio y entorno seguro
-pulseaudio --start --exit-idle-time=-1 2>/dev/null
-export LANG=es_ES.UTF-8
+pulseaudio --start --exit-idle-time=-1 2>/dev/null || true
+export LANG="${LANG:-es_ES.UTF-8}"
+export LANGUAGE="${LANGUAGE:-$LANG}"
+export LC_CTYPE="C.UTF-8"
 export LIBGL_ALWAYS_SOFTWARE=1
 export GALLIUM_DRIVER=llvmpipe
 
-[ -r $HOME/.Xresources ] && xrdb $HOME/.Xresources
+[ -r "$HOME/.Xresources" ] && xrdb "$HOME/.Xresources"
 
-# Arranque limpio y nativo de XFCE (Picom se levantará vía autostart)
 dbus-run-session -- startxfce4
 EOF
-chmod +x $PREFIX/bin/on
+chmod +x "$PREFIX/bin/on"
 ```
 
-### 3. Script de Encendido VNC (`vnc-on`)
-```bash
-cat << 'EOF' > $PREFIX/bin/vnc-on
-#!/data/data/com.termux/files/usr/bin/bash
+### 3. Arranque Servidor VNC (`vnc-on`)
+```zsh
+cat << 'EOF' > "$PREFIX/bin/vnc-on"
+#!/data/data/com.termux/files/usr/bin/zsh
 
 termux-wake-lock
-export TMPDIR=/data/data/com.termux/files/usr/tmp
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
 export DISPLAY=:1
 
-# 1. Limpieza extrema previa
-vncserver -kill :1 >/dev/null 2>&1
+vncserver -kill :1 >/dev/null 2>&1 || true
 rm -rf "$TMPDIR"/.X11-unix/X1 "$TMPDIR"/dbus-* "$TMPDIR"/pulse-* "$HOME"/.vnc/*.pid "$HOME"/.vnc/*.log
 
-# 2. Levantar servidor gráfico en modo Vulkan
-vgl q 2>/dev/null
-pkill -9 -f virgl 2>/dev/null
+vgl q 2>/dev/null || true
+pkill -TERM -f virgl 2>/dev/null || true
+sleep 1
+pkill -9 -f virgl 2>/dev/null || true
+
 vgl angle=vulkan &
 sleep 2
-sync
 
-# 3. Audio
-pulseaudio --start --exit-idle-time=-1 2>/dev/null
+pulseaudio --start --exit-idle-time=-1 2>/dev/null || true
 
-# 4. Iniciar VNC con sincronización garantizada
 vncserver :1 -geometry 1280x720 -depth 24 -localhost no
-echo -e "\n[✓] Servidor VNC iniciado. Conéctate con tu visor en: 127.0.0.1:5901"
-renice -n -10 -p $(pgrep -f vncserver) 2>/dev/null
+echo -e "\n[✓] Servidor VNC iniciado. Conecta tu visor a: 127.0.0.1:5901"
 EOF
-chmod +x $PREFIX/bin/vnc-on
+chmod +x "$PREFIX/bin/vnc-on"
 ```
 
-### 4. Servidor de Documentación Offline Kiwix (`Kw`)
-```bash
-cat << 'EOF' > $PREFIX/bin/Kw
-#!/data/data/com.termux/files/usr/bin/bash
+### 4. Lanzador Kiwix Offline (`Kw`)
+```zsh
+cat << 'EOF' > "$PREFIX/bin/Kw"
+#!/data/data/com.termux/files/usr/bin/zsh
+setopt local_options nullglob
 
 LIBRARY_DIR="$HOME/mi_kiwix_ui"
 LIBRARY_XML="$LIBRARY_DIR/cursos_library.xml"
+LIBRARY_TMP="${LIBRARY_XML}.tmp"
 ZIM_PATH="$HOME/storage/downloads/kiwix"
 PORT=8080
 
 mkdir -p "$LIBRARY_DIR"
 
-# Liberar puerto 8080 si estaba ocupado
-fuser -k $PORT/tcp 2>/dev/null || pkill -f "kiwix-serve" 2>/dev/null
+pkill -TERM -f "kiwix-serve" 2>/dev/null || true
+command -v fuser >/dev/null 2>&1 && fuser -k "$PORT/tcp" 2>/dev/null || true
 
-echo "[+] Indexando archivos .zim desde $ZIM_PATH..."
-if ls "$ZIM_PATH"/*.zim 1> /dev/null 2>&1; then
-    for zim in "$ZIM_PATH"/*.zim; do
-        kiwix-manage "$LIBRARY_XML" add "$zim"
-    done
-    echo "[✓] Documentos indexados correctamente."
+rm -f "$LIBRARY_TMP"
+zims=("$ZIM_PATH"/*.zim)
+
+if (( ${#zims} > 0 )); then
+  echo "[+] Indexando ${#zims} archivo(s) .zim desde $ZIM_PATH..."
+  for zim in "${zims[@]}"; do
+    kiwix-manage "$LIBRARY_TMP" add "$zim"
+  done
+  mv "$LIBRARY_TMP" "$LIBRARY_XML"
+  echo "[✓] Archivos indexados correctamente."
 else
-    echo "[!] No se encontraron archivos .zim en $ZIM_PATH."
+  echo "[!] No se encontraron archivos .zim en $ZIM_PATH."
+  exit 1
 fi
 
-echo "[+] Levantando servidor Kiwix en http://127.0.0.1:$PORT..."
+echo "[+] Iniciando Kiwix en http://127.0.0.1:$PORT..."
 if [ -f "$LIBRARY_DIR/index.html" ]; then
-    kiwix-serve --port=$PORT -c "$LIBRARY_DIR/index.html" --library "$LIBRARY_XML" --daemon
+  kiwix-serve --port="$PORT" -c "$LIBRARY_DIR/index.html" --library "$LIBRARY_XML" --daemon
 else
-    kiwix-serve --port=$PORT --library "$LIBRARY_XML" --daemon
+  kiwix-serve --port="$PORT" --library "$LIBRARY_XML" --daemon
 fi
 
-echo "[✓] Kiwix ejecutándose en segundo plano. Abre tu navegador en http://localhost:$PORT"
+echo "[✓] Kiwix en ejecución: http://localhost:$PORT"
 EOF
-chmod +x $PREFIX/bin/Kw
+chmod +x "$PREFIX/bin/Kw"
 ```
 
-### 5. Lanzador Servidor UI Python (`Py`)
-```bash
-cat << 'EOF' > $PREFIX/bin/Py
-#!/data/data/com.termux/files/usr/bin/bash
-if [ -f "$HOME/mi_ui_python/server.py" ]; then
-    echo "[+] Iniciando servidor local Python en el puerto 8081..."
-    python3 "$HOME/mi_ui_python/server.py"
-else
-    echo "[!] Error: No se encontró el archivo $HOME/mi_ui_python/server.py"
+### 5. Lanzador Python UI (`Py`)
+```zsh
+cat << 'EOF' > "$PREFIX/bin/Py"
+#!/data/data/com.termux/files/usr/bin/zsh
+
+PORT=8081
+SERVER_PY="$HOME/mi_ui_python/server.py"
+
+if [ ! -f "$SERVER_PY" ]; then
+  echo "[!] Error: Archivo no encontrado: $SERVER_PY"
+  exit 1
 fi
+
+pkill -TERM -f "mi_ui_python/server.py" 2>/dev/null || true
+command -v fuser >/dev/null 2>&1 && fuser -k "$PORT/tcp" 2>/dev/null || true
+
+echo "[+] Iniciando servidor Python en http://localhost:$PORT..."
+python3 "$SERVER_PY"
 EOF
-chmod +x $PREFIX/bin/Py
+chmod +x "$PREFIX/bin/Py"
 ```
 
-### 6. Lanzador de Sesión de Repositorios RepoView (`Rp`)
-```bash
-cat << 'EOF' > $PREFIX/bin/Rp
-#!/data/data/com.termux/files/usr/bin/bash
+### 6. Lanzador RepoView Offline (`Rp`)
+```zsh
+cat << 'EOF' > "$PREFIX/bin/Rp"
+#!/data/data/com.termux/files/usr/bin/zsh
+setopt local_options nullglob
 
 PORT=8082
 REPOS_DIR="$HOME/storage/downloads/repos"
 
-# 1. Liberar puerto 8082 si quedó colgado
-fuser -k $PORT/tcp 2>/dev/null || pkill -f "repoview" 2>/dev/null
+pkill -TERM -f "repoview" 2>/dev/null || true
+command -v fuser >/dev/null 2>&1 && fuser -k "$PORT/tcp" 2>/dev/null || true
 sleep 1
 
 if [ ! -d "$REPOS_DIR" ]; then
-    echo "[!] No se encontró el directorio: $REPOS_DIR"
-    exit 1
+  echo "[!] Directorio no encontrado: $REPOS_DIR"
+  exit 1
 fi
 
-echo "[+] Iniciando servidor local RepoView en puerto $PORT..."
-FIRST_REPO=$(find "$REPOS_DIR" -mindepth 1 -maxdepth 1 -type d | head -n 1)
+repos=("$REPOS_DIR"/*/)
 
-if [ -z "$FIRST_REPO" ]; then
-    echo "[!] No hay repositorios dentro de $REPOS_DIR"
-    exit 1
+if (( ${#repos} == 0 )); then
+  echo "[!] No se encontraron repositorios en $REPOS_DIR"
+  exit 1
 fi
 
-# Iniciar servidor en segundo plano con el primer repo
-repoview --repo "$FIRST_REPO" --port $PORT > /dev/null 2>&1 &
+echo "[+] Iniciando RepoView en el puerto $PORT (${#repos} repositorios)..."
+repoview --repo "${repos[1]}" --port "$PORT" > /dev/null 2>&1 &
+SERVER_PID=$!
 sleep 2
 
-# Registrar todos los demás repositorios en la misma sesión
-for repo in "$REPOS_DIR"/*/; do
-    [ -d "$repo" ] && [ "$repo" != "$FIRST_REPO/" ] && repoview --repo "$repo" --port $PORT > /dev/null 2>&1
+if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+  echo "[!] RepoView falló al iniciar en el puerto $PORT."
+  exit 1
+fi
+
+for repo in "${repos[@]:1}"; do
+  repoview --repo "$repo" --port "$PORT" > /dev/null 2>&1
 done
 
-echo "[✓] Todos los repositorios indexados. Sesión lista en: http://localhost:$PORT"
+echo "[✓] Repositorios indexados. Sesión lista en: http://localhost:$PORT"
 EOF
-chmod +x $PREFIX/bin/Rp
+chmod +x "$PREFIX/bin/Rp"
 ```
 
-### 7. Script de Apagado Limpio (`off`)
-```bash
-cat << 'EOF' > $PREFIX/bin/off
-#!/data/data/com.termux/files/usr/bin/bash
+### 7. Apagado Limpio (`off`)
+```zsh
+cat << 'EOF' > "$PREFIX/bin/off"
+#!/data/data/com.termux/files/usr/bin/zsh
 
 termux-wake-unlock
-export TMPDIR=/data/data/com.termux/files/usr/tmp
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
 
-echo "Apagando estación de desarrollo..."
+echo "Deteniendo estación de desarrollo de forma ordenada..."
 
-# 1. Matar entorno XFCE y Compositor
-killall -9 xfce4-session startxfce4 xfwm4 xfdesktop xfce4-panel picom 2>/dev/null
-pkill -9 -f picom 2>/dev/null
+DISPLAY=:0 xfce4-session-logout --logout --fast 2>/dev/null || true
+pkill -TERM -f "xfce4-session|startxfce4|xfwm4|xfdesktop|xfce4-panel|picom" 2>/dev/null || true
+pkill -TERM -f "kiwix-serve|mi_ui_python/server.py|repoview" 2>/dev/null || true
+vncserver -kill :1 >/dev/null 2>&1 || true
+vgl q 2>/dev/null || true
+pulseaudio --kill 2>/dev/null || true
 
-# 2. Detener Servidores Gráficos (VNC, X11 y Vulkan)
-vncserver -kill :1 >/dev/null 2>&1
-pkill -9 Xvnc 2>/dev/null
-am force-stop com.termux.x11 2>/dev/null
-pkill -9 -f termux-x11 2>/dev/null
-vgl q 2>/dev/null
-pkill -9 -f virgl 2>/dev/null
+sleep 2
 
-# 3. Detener demonios de soporte y servidores locales de documentación
-killall -9 dbus-daemon 2>/dev/null
-pulseaudio --kill 2>/dev/null
-pkill -9 -f "kiwix-serve" 2>/dev/null
-pkill -9 -f "mi_ui_python/server.py" 2>/dev/null
-pkill -9 -f "repoview" 2>/dev/null
+pkill -9 -f "xfce4-session|startxfce4|xfwm4|xfdesktop|xfce4-panel|picom" 2>/dev/null || true
+pkill -9 Xvnc 2>/dev/null || true
+am force-stop com.termux.x11 2>/dev/null || true
+pkill -9 -f termux-x11 2>/dev/null || true
+pkill -9 -f virgl 2>/dev/null || true
+pkill -9 dbus-daemon 2>/dev/null || true
 
-# 4. Liberar puertos de red por seguridad
-fuser -k 8080/tcp 2>/dev/null
-fuser -k 8081/tcp 2>/dev/null
-fuser -k 8082/tcp 2>/dev/null
+if command -v fuser >/dev/null 2>&1; then
+  fuser -k 8080/tcp 8081/tcp 8082/tcp 2>/dev/null || true
+fi
 
-# 5. Limpieza profunda de temporales y memoria acumulada
-rm -rf "$TMPDIR"/.X11-unix/X* "$TMPDIR"/dbus-* "$TMPDIR"/pulse-* 
+rm -rf "$TMPDIR"/.X11-unix/X* "$TMPDIR"/dbus-* "$TMPDIR"/pulse-*
 rm -rf "$HOME"/.vnc/*.pid "$HOME"/.vnc/*.log "$HOME"/.cache/sessions/*
 
-echo "[✓] Todo apagado y limpio. Memoria RAM liberada."
+echo "[✓] Estación detenida correctamente. RAM liberada."
 EOF
-chmod +x $PREFIX/bin/off
+chmod +x "$PREFIX/bin/off"
 ```
 
-### 8. Script de Limpieza Profunda del Sistema (`clean`)
-Purga cachés de paquetes, elimina dependencias huérfanas, limpia cachés de npm/pip, vacía temporales de ejecución y limpia historiales del navegador para mantener el sistema por debajo de los 7 GB:
-```bash
-cat << 'EOF' > $PREFIX/bin/clean
-#!/data/data/com.termux/files/usr/bin/bash
+### 8. Limpieza Profunda (`clean`)
+```zsh
+cat << 'EOF' > "$PREFIX/bin/clean"
+#!/data/data/com.termux/files/usr/bin/zsh
 
-echo "Iniciando limpieza profunda de Systemic Flow..."
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+echo "Iniciando limpieza profunda Systemic Flow..."
+df -h "$PREFIX" | awk 'NR==2 {print "Antes:   " $3 " usado / " $4 " disponible"}'
 
-# 1. Caché de APT y paquetes del sistema
 apt clean && pkg clean && apt autoremove --purge -y
+command -v npm >/dev/null 2>&1 && npm cache clean --force 2>/dev/null || true
+command -v pip >/dev/null 2>&1 && pip cache purge 2>/dev/null || true
 
-# 2. Cachés de desarrollo (npm y pip)
-npm cache clean --force 2>/dev/null || true
-pip cache purge 2>/dev/null || true
-
-# 3. Caché de miniaturas, fuentes y Firefox
-rm -rf ~/.cache/thumbnails/* 2>/dev/null
-rm -rf ~/.cache/fontconfig/* 2>/dev/null
-rm -rf ~/.mozilla/firefox/*.default*/cache2/* 2>/dev/null
-rm -rf ~/.mozilla/firefox/*.default*/startupCache/* 2>/dev/null
-
-# 4. Archivos temporales y sockets en ejecución
-rm -rf /data/data/com.termux/files/usr/tmp/* 2>/dev/null
-rm -rf ~/.vnc/*.log 2>/dev/null
-
-# 5. Eliminar residuos de Ollama si existieran
+rm -rf ~/.cache/thumbnails/* ~/.cache/fontconfig/* 2>/dev/null || true
+rm -rf ~/.mozilla/firefox/*.default*/cache2/* ~/.mozilla/firefox/*.default*/startupCache/* 2>/dev/null || true
+rm -rf "$TMPDIR"/* ~/.vnc/*.log 2>/dev/null || true
 [ -d "$HOME/.ollama" ] && rm -rf "$HOME/.ollama"
 
-echo "[✓] Limpieza profunda completada. Almacenamiento optimizado."
+df -h "$PREFIX" | awk 'NR==2 {print "Después: " $3 " usado / " $4 " disponible"}'
+echo "[✓] Limpieza profunda completada."
 EOF
-chmod +x $PREFIX/bin/clean
+chmod +x "$PREFIX/bin/clean"
 ```
 
 ---
 
 ## 📜 Licencia
-Este proyecto se distribuye bajo la licencia **MIT**. Desarrollado por **Systemic Flow**.
+Este proyecto está bajo la **Licencia MIT**. Creado por **Systemic Flow**.
