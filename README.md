@@ -27,17 +27,19 @@ Welcome! If you've ever wanted to turn your Android device (in Samsung DeX mode,
 
 This guide shatters the myth that you need to emulate full Linux operating systems (PRoot/Chroot) to write real software on a phone. Here we combine **native execution, lightweight editors, and direct hardware graphics acceleration** to build a 100% stable environment.
 
+This project delivers the best of both worlds: a **step-by-step, transparent explanation with full visual walkthroughs** so you understand every change made to your system, paired with **precise commands and battle-tested Bash automation scripts** ready to unlock your hardware's full potential.
+
 ---
 
 ## 💡 Project Philosophy and Transparency
 
-We have navigated through outdated tutorials, sluggish emulators, and black-box scripts that install bloated Linux distributions, degrading system memory and battery without explanation. This guide is different: **it runs 100% natively on NewTermux (Zsh)** with zero blind automations.
+We have navigated through outdated tutorials, sluggish emulators, and black-box scripts that install bloated Linux distributions, degrading system memory and battery without explanation. This guide is different: **it runs 100% natively on NewTermux / Termux** with zero blind automations.
 
-There are no intermediate virtualization layers. We leverage NewTermux's native environment to extract peak performance:
+There are no intermediate virtualization layers. We leverage Termux's bare-metal environment to extract peak performance:
 * **Web and Server Development:** Full-stack runtime with Node.js, Python, and visual automation with Node-RED.
 * **Native GameDev with Godot 4:** Build, test, and export Android debug APKs entirely on-device without needing a PC.
 * **Triple Offline Knowledge Hub:** Instant local access to technical documentation (DevDocs, MDN, ArchWiki, Godot Docs) and local offline GitHub repositories via RepoView without internet.
-* **Cloud-Powered Autonomous AI:** Instant terminal coding assistance powered by Google Gemini via **Antigravity CLI**, consuming 0 MB of local RAM for model inference.
+* **Cloud-Powered Autonomous AI:** Instant terminal coding assistance powered by Google Gemini via **Antigravity CLI**, consuming 0 MB of local RAM for inference.
 * **Hybrid Graphics Architecture:** Stable CPU-rendered XFCE desktop paired with isolated on-demand GPU acceleration for heavy 3D workloads.
 * **Lean Storage Footprint:** Modular package selection plus a built-in deep cleaner script to keep baseline usage under 7 GB.
 
@@ -63,12 +65,12 @@ There are no intermediate virtualization layers. We leverage NewTermux's native 
 
 1. [⚡ Hybrid Acceleration Architecture (VirGL + Vulkan + ANGLE)](#-hybrid-acceleration-architecture-virgl--vulkan--angle)
 2. [📋 Environment and Display Server Selection](#-environment-and-display-server-selection)
-3. [🚀 Preliminary Step: Preparing NewTermux (Zsh)](#-preliminary-step-preparing-newtermux-zsh)
-4. [🛠️ Step-by-Step Installation Guide](#️-step-by-step-installation-guide)
+3. [🚀 Preliminary Step: Preparing NewTermux](#-preliminary-step-preparing-newtermux)
+4. [🛠️ Step-by-Step Installation Guide (Manual)](#️-step-by-step-installation-guide-manual)
    * [Phase 1: Base System Preparation](#phase-1-base-system-preparation)
    * [Phase 2: Repositories, System Utilities, and VirGL Acceleration (Mali GPU)](#phase-2-repositories-system-utilities-and-virgl-acceleration-mali-gpu)
-   * [Phase 3: Autonomous AI Agent (Antigravity CLI), SSH Keys & Shell Profiles](#phase-3-autonomous-ai-agent-antigravity-cli-ssh-keys--shell-profiles)
-   * [Phase 4: Node-RED Deployment](#phase-4-node-red-deployment)
+   * [Phase 3: Autonomous AI Agent (Antigravity CLI), SSH Keys & Shell Environment](#phase-3-autonomous-ai-agent-antigravity-cli-ssh-keys--shell-environment)
+   * [Phase 4: Node-RED Deployment and Space Cleanup](#phase-4-node-red-deployment-and-space-cleanup)
    * [Phase 5: XFCE Desktop, Display Servers, and Core Dev Suite](#phase-5-xfce-desktop-display-servers-and-core-dev-suite)
    * [Phase 6: Phantom Process Killer Fix (Android 12+)](#phase-6-phantom-process-killer-fix-android-12)
    * [Phase 7: VNC Startup Configuration (`xstartup`)](#phase-7-vnc-startup-configuration-xstartup)
@@ -76,18 +78,20 @@ There are no intermediate virtualization layers. We leverage NewTermux's native 
    * [Phase 9: Enable On-Demand GPU Acceleration in Launchers (Optional)](#phase-9-enable-on-demand-gpu-acceleration-in-launchers-optional)
    * [Phase 10: Godot 4 Suite, Android SDK Structure & Safe External Editor](#phase-10-godot-4-suite-android-sdk-structure--safe-external-editor)
    * [Phase 11: Triple Offline Knowledge Hub (Kiwix, Web Docs & RepoView)](#phase-11-triple-offline-knowledge-hub-kiwix-web-docs--repoview)
-5. [🕹️ System Automation Scripts (Zsh)](#️-system-automation-scripts-zsh)
+5. [🕹️ System Automation Scripts (Bash)](#️-system-automation-scripts-bash)
 6. [📜 License](#-license)
 
 ---
 
 ## ⚡ Hybrid Acceleration Architecture (VirGL + Vulkan + ANGLE)
 
-Unlike most mobile guides restricted strictly to Qualcomm Snapdragon (Adreno/Turnip), this setup enables **real GPU hardware acceleration on ARM Mali GPUs** (MediaTek Dimensity/Helio, Exynos, Unisoc) via a native translation pipeline (`VirGL` -> `ANGLE` -> `Vulkan`).
+Unlike most mobile guides restricted strictly to Qualcomm Snapdragon (Adreno/Turnip), this setup enables **real GPU hardware acceleration on ARM Mali GPUs** (MediaTek Dimensity/Helio, Exynos, Unisoc) via a specialized native translation pipeline (`VirGL` -> `ANGLE` -> `Vulkan`).
 
 The cornerstone of Systemic Flow's performance is **on-demand isolation**:
-1. The base desktop environment renders via software (`CPU llvmpipe`) for rock-solid stability, eliminating desktop freezes and black-screen crashes (`BadMatch` errors).
+1. The base desktop environment renders via software (CPU `llvmpipe`) for rock-solid stability, eliminating desktop freezes and black-screen crashes (`BadMatch` errors).
 2. 3D rendering is delegated to the GPU in isolation **only** when requested by heavy applications (such as Godot Engine, Blockbench, or Firefox).
+
+This approach maintains high framerates where needed while keeping your device cool (~36 °C) under sustained workloads.
 
 ---
 
@@ -104,20 +108,21 @@ To maximize battery life and multitasking on resource-constrained devices (e.g.,
 
 ---
 
-## 🚀 Preliminary Step: Preparing NewTermux (Zsh)
+## 🚀 Preliminary Step: Preparing NewTermux
 
-This workstation is built exclusively for **[NewTermux](https://github.com/Neo-Termux)** (`arm64-v8a`), which provides built-in Zsh ergonomics, preconfigured prediction, and modern touch buttons:
+We recommend **[NewTermux](https://github.com/Neo-Termux)** (`arm64-v8a`), which comes pre-configured with Zsh autosuggestions, built-in backup/restore buttons, and modern touch controls:
 
-* **Why NewTermux?** Modernized touch interface, enhanced extra-keys toolbar optimized for coding, native font rendering, built-in Zsh autosuggestions, and full compatibility with `/data/data/com.termux/files/...` paths.
+* **Why NewTermux?** Modernized touch interface, enhanced extra-keys toolbar optimized for coding, native font rendering, and full binary compatibility with `/data/data/com.termux/files/...` paths.
+* **Script Compatibility:** All system scripts in this guide use standard **Bash** (`#!/data/data/com.termux/files/usr/bin/bash`), ensuring 100% compatibility across both NewTermux (Zsh) and standard Termux, as well as XFCE graphical launchers.
 
 ---
 
-## 🛠️ Step-by-Step Installation Guide
+## 🛠️ Step-by-Step Installation Guide (Manual)
 
 ### Phase 1: Base System Preparation
-Grant storage permissions, optionally choose a faster local mirror, and run `apt full-upgrade` to pull the stable package set and prevent dependency conflicts later:
+Grant storage permissions, optionally choose a faster local mirror, and bring the system up to date:
 
-```zsh
+```bash
 termux-setup-storage
 termux-change-repo  # (Optional: select faster local mirrors)
 apt update && apt full-upgrade -y
@@ -126,9 +131,9 @@ apt update && apt full-upgrade -y
 ---
 
 ### Phase 2: Repositories, System Utilities, and VirGL Acceleration (Mali GPU)
-Add community repositories (`tur-repo`, `x11-repo`), core CLI tools (including `psmisc` for `fuser` and `p7zip` for zero-temp split archive extraction), and the VirGL/ANGLE/Vulkan stack:
+Add essential community repositories (`tur-repo`, `x11-repo`), development tools (including `p7zip` for zero-temp split archive extraction and `psmisc` for `fuser`), terminal cosmetics (`figlet`, `neofetch`), the Kiwix server, and the Vulkan/ANGLE translation layer:
 
-```zsh
+```bash
 pkg install tur-repo x11-repo -y
 pkg install git unzip p7zip wget curl ripgrep procps psmisc figlet neofetch kiwix-tools android-tools -y
 pkg install virglrenderer virglrenderer-android angle-android vulkan-loader-generic openssl -y
@@ -148,28 +153,28 @@ chmod +x vgl && mv vgl "$PREFIX/bin/"
 
 ---
 
-### Phase 3: Autonomous AI Agent (Antigravity CLI), SSH Keys & Shell Profiles
+### Phase 3: Autonomous AI Agent (Antigravity CLI), SSH Keys & Shell Environment
 
 1. **Install glibc Dependencies and Deploy Antigravity CLI:**
-   ```zsh
+   ```bash
    pkg install glibc-repo -y
    pkg install glibc ca-certificates resolv-conf -y
    curl -fsSL https://raw.githubusercontent.com/wallentx/antigravity-cli-termux/dev/install.sh | bash
    ```
 
-2. **Generate GitHub SSH Key & Agent Socket Directory:**
-   ```zsh
+2. **Generate GitHub SSH Key:**
+   ```bash
    ssh-keygen -t ed25519 -C "your-github-email@example.com"
    mkdir -p ~/.ssh/agent && chmod 700 ~/.ssh/agent
    cat ~/.ssh/id_ed25519.pub
    ```
 
-3. **Configure Startup Environment (`~/.bashrc` and `~/.zshrc`):**
-   We configure English localization (`en_US.UTF-8`), on-demand GPU alias, persistent SSH agent, and True Color. We write the configuration to both shells so NewTermux (Zsh), XFCE, and background scripts share identical variables:
+3. **Configure Startup Environment (`~/.bashrc` + Non-Destructive NewTermux Sync):**
+   We configure English localization (`en_US.UTF-8`), on-demand GPU alias, accessibility timeout bypass (`NO_AT_BRIDGE=1`), persistent SSH agent, and Firefox single-process limits in `~/.bashrc`, then safely inject the aliases into `~/.zshrc` without overwriting NewTermux's built-in plugins:
 
-```zsh
+```bash
 cat << 'EOF' > ~/.bashrc
-# Localization: Explicit English locale for consistent system and desktop menus
+# Localization: Explicit English locale for consistent desktop and menus
 export LANG=en_US.UTF-8
 export LANGUAGE=en_US.UTF-8
 export LC_ALL=C.UTF-8
@@ -177,10 +182,13 @@ export LC_ALL=C.UTF-8
 # On-demand GPU alias for heavy 3D apps (e.g. gpu godot)
 alias gpu='env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410'
 
+# Disable AT-SPI accessibility bridge to prevent 30s startup freezes in Godot/GTK
+export NO_AT_BRIDGE=1
+
 # Global Firefox single-process safety net (prevents Android LMK crashes)
 export MOZ_FORCE_DISABLE_E10S=1
 
-# Limit Node.js heap memory to 512MB
+# Limit Node.js garbage collection memory to 512MB
 export NODE_OPTIONS="--max-old-space-size=512"
 
 # Persistent single SSH Agent
@@ -205,22 +213,31 @@ export TERM=xterm-256color
 
 command -v lsd >/dev/null 2>&1 && alias ls="lsd"
 
+# Skip interactive greeting in non-interactive subshells
+[[ $- != *i* ]] && return
+
 clear
 echo 'Systemic Flow Dev Station' | figlet 2>/dev/null || echo 'NewTermux Dev Station'
 neofetch 2>/dev/null || true
 EOF
 
-# Ensure NewTermux (Zsh) inherits the exact same environment and aliases
-cp -f ~/.bashrc ~/.zshrc
-source ~/.zshrc
+# Safely expose aliases & variables inside NewTermux (Zsh) without breaking its native setup
+if [ -f ~/.zshrc ]; then
+  grep -q "alias gpu=" ~/.zshrc || echo "alias gpu='env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410'" >> ~/.zshrc
+  grep -q "NO_AT_BRIDGE" ~/.zshrc || echo "export NO_AT_BRIDGE=1" >> ~/.zshrc
+  grep -q "MOZ_FORCE_DISABLE_E10S" ~/.zshrc || echo "export MOZ_FORCE_DISABLE_E10S=1" >> ~/.zshrc
+  grep -q "export LANG=" ~/.zshrc || echo "export LANG=en_US.UTF-8" >> ~/.zshrc
+fi
+
+source ~/.bashrc
 ```
 
 ---
 
-### Phase 4: Node-RED Deployment
-Deploy the native event-driven automation platform (Node-RED) and clean npm cache:
+### Phase 4: Node-RED Deployment and Space Cleanup
+Deploy the lightweight event-driven automation platform (Node-RED) and clean npm cache:
 
-```zsh
+```bash
 curl -fsSL -o termux-nodered-native.sh 'https://raw.githubusercontent.com/Yerensoncasares/termux-dev-station/main/termux-nodered-native.sh'
 chmod +x termux-nodered-native.sh
 bash termux-nodered-native.sh
@@ -230,14 +247,14 @@ npm cache clean --force 2>/dev/null || true
 ---
 
 ### Phase 5: XFCE Desktop, Display Servers, and Core Dev Suite
-Core tools are separated from optional heavy GUI apps so you can keep your baseline footprint strictly under 7 GB:
+Install XFCE4 desktop packages, display servers (`TigerVNC` and `termux-x11-nightly`), RepoView, and native development suites (PulseAudio is automatically resolved by XFCE):
 
-```zsh
+```bash
 # 1. Core lightweight XFCE desktop, compositor, and display servers
 pkg install xfce4 xfce4-goodies xfce4-panel-profiles thunar htop xfce4-places-plugin picom -y
 pkg install tigervnc termux-x11-nightly -y
 
-# 2. Core native development applications
+# 2. Core native development applications (Node.js is pre-installed by Node-RED)
 pkg install python code-oss godot firefox -y
 
 # 3. Install RepoView globally for offline GitHub browsing
@@ -250,9 +267,9 @@ pkg clean && apt autoremove --purge -y
 ---
 
 ### Phase 6: Phantom Process Killer Fix (Android 12+)
-Prevent Android from terminating background development services when switching apps (run via Wireless Debugging / ADB):
+To prevent Android from terminating background development services when switching applications, execute via Wireless ADB:
 
-```zsh
+```bash
 adb pair 192.168.xxx.xxx:xxxxx
 adb connect 192.168.xxx.xxx:xxxxx
 adb shell "/system/bin/device_config set_sync_disabled_for_tests persistent"
@@ -263,9 +280,9 @@ adb shell settings put global settings_enable_monitor_phantom_procs false
 ---
 
 ### Phase 7: VNC Startup Configuration (`xstartup`)
-For TigerVNC sessions (`vnc-on`), initialize your configuration at `~/.vnc/xstartup`:
+For TigerVNC sessions (`vnc-on`), initialize your configuration file at `~/.vnc/xstartup`:
 
-```zsh
+```bash
 vncserver && vncserver -kill :1
 
 cat << 'EOF' > ~/.vnc/xstartup
@@ -281,15 +298,16 @@ export DISPLAY=:1
 xset s off &
 xset -dpms &
 
-# Localization and runtime paths
+# Localization, accessibility fix, and runtime paths
+export NO_AT_BRIDGE=1
 export LANG=en_US.UTF-8
 export LANGUAGE=en_US.UTF-8
 export LC_ALL=C.UTF-8
-export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
-export XDG_RUNTIME_DIR="${TMPDIR}"
+export TMPDIR=/data/data/com.termux/files/usr/tmp
+export XDG_RUNTIME_DIR=${TMPDIR}
 
 [ -r "$HOME/.Xresources" ] && xrdb "$HOME/.Xresources"
-exec dbus-launch --exit-with-session startxfce4
+dbus-launch --exit-with-session startxfce4
 EOF
 chmod +x ~/.vnc/xstartup
 ```
@@ -298,13 +316,18 @@ chmod +x ~/.vnc/xstartup
 
 ### Phase 8: Visual Customization, Assets & Visual XFCE Walkthrough
 
-#### 1. Base Themes and Fonts
-```zsh
-pkg install arc-gtk-theme papirus-icon-theme lsd fontconfig-utils -y
+#### 1. Base Themes, Fonts, and SVG Support (`librsvg`)
+Install visual themes along with `librsvg` and refresh the `gdk-pixbuf` loader cache to ensure crisp GTK icon rendering:
+
+```bash
+pkg install arc-gtk-theme papirus-icon-theme lsd fontconfig-utils librsvg -y
+gdk-pixbuf-query-loaders --update-cache
 ```
 
 #### 2. Automated Assets Deployment (v1.0.2)
-```zsh
+Download the official Systemic Flow v1.0.2 release package, deploy settings (XFCE panels, Picom, GTK themes, and custom application launchers), and purge temporary files:
+
+```bash
 rm -rf ~/.fonts ~/.themes ~/.icons ~/assets.zip.001 ~/assets
 curl -fL -o ~/assets.zip.001 "https://github.com/Yerensoncasares/termux-dev-station/releases/download/V1.0.2/assets.zip.001"
 unzip -qo ~/assets.zip.001 -d ~/ && rm -f ~/assets.zip.001
@@ -322,13 +345,9 @@ cp -rf ~/assets/docs/mi_kiwix_ui ~/assets/docs/mi_ui_python ~/ 2>/dev/null || tr
 rm -rf ~/assets
 
 # Disable native XFCE compositor cleanly so Picom manages compositing
-XFWM4_XML="$HOME/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml"
-[ -f "$XFWM4_XML" ] && sed -i 's/name="use_compositing" type="bool" value="true"/name="use_compositing" type="bool" value="false"/' "$XFWM4_XML"
 xfconf-query -c xfwm4 -p /general/use_compositing -s false 2>/dev/null || true
 
-# Fix deprecated :c type specifier warning in Picom
-[ -f ~/.config/picom/picom.conf ] && sed -i 's/_GTK_FRAME_EXTENTS@:c/_GTK_FRAME_EXTENTS@/' ~/.config/picom/picom.conf
-source ~/.zshrc
+source ~/.bashrc
 ```
 
 #### 3. Visual XFCE Customization Walkthrough (Step-by-Step Screenshots)
@@ -427,16 +446,16 @@ source ~/.zshrc
 </details>
 
 #### 4. Firefox Memory Shielding Profile (`user.js`)
-```zsh
-for profile in ~/.mozilla/firefox/*.default*(N) ~/.mozilla/firefox/*.default-release*(N); do
+```bash
+for profile in ~/.mozilla/firefox/*.default* ~/.mozilla/firefox/*.default-release*; do
   if [ -d "$profile" ]; then
     cat << 'EOF' > "$profile/user.js"
 // === SYSTEMIC FLOW MEMORY SHIELD ===
 user_pref("browser.cache.memory.enable", true);
-user_pref("browser.cache.memory.capacity", 32768);
-user_pref("browser.sessionhistory.max_total_viewers", 1);
+user_pref("browser.cache.memory.capacity", 32768); // Cap RAM cache at 32MB
+user_pref("browser.sessionhistory.max_total_viewers", 1); // Disable bfcache bloat
 user_pref("browser.sessionhistory.max_entries", 10);
-user_pref("browser.tabs.unloadOnLowMemory", true);
+user_pref("browser.tabs.unloadOnLowMemory", true); // Suspend background tabs
 user_pref("media.memory_cache_max_size", 16384);
 user_pref("extensions.pocket.enabled", false);
 user_pref("toolkit.telemetry.enabled", false);
@@ -457,16 +476,16 @@ Edit application launchers via Whisker Menu (Right-click > **Edit Application**)
 * **Firefox (On-demand VirGL GPU + single-process):**
   `env MOZ_FORCE_DISABLE_E10S=1 -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410 firefox --single-process %u`
 * **Godot Engine (On-demand VirGL GPU):**
-  `env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410 godot %u`
+  `env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410 godot %f`
 
 ---
 
 ### Phase 10: Godot 4 Suite, Android SDK Structure & Safe External Editor
 
-> **Technical Note:** Installing `apksigner` automatically pulls **Java 21 OpenJDK** (`openjdk-21`). `android-tools` was already installed in Phase 2. Godot generates its debug keystore automatically on export.
+> **Technical Note:** Installing `apksigner` automatically pulls **Java 21 OpenJDK** (`openjdk-21`). `android-tools` was already installed in Phase 2. Godot generates its `debug.keystore` automatically upon export.
 
 #### 1. Prepare Tools and Symbolic Links
-```zsh
+```bash
 pkg install apksigner -y
 
 mkdir -p ~/android-sdk/platform-tools ~/android-sdk/build-tools/36.0.0
@@ -476,7 +495,9 @@ ln -sf "$(command -v apksigner)" ~/android-sdk/build-tools/36.0.0/apksigner
 ```
 
 #### 2. Create Safe Code-OSS Wrapper for Godot
-```zsh
+Because Godot runs with GPU acceleration enabled (`GALLIUM_DRIVER=virpipe`), any child process it spawns inherits this variable. Electron applications (Code-OSS) crash when inheriting VirGL. We create a permanent wrapper:
+
+```bash
 cat << 'EOF' > "$PREFIX/bin/code-oss-safe"
 #!/data/data/com.termux/files/usr/bin/sh
 unset GALLIUM_DRIVER
@@ -489,7 +510,8 @@ chmod +x "$PREFIX/bin/code-oss-safe"
 ```
 
 #### 3. Configure Paths inside Godot Engine Editor
-Open Godot (`gpu godot`), go to **Editor > Editor Settings > Export > Android**:
+Open Godot (`gpu godot`), navigate to **Editor > Editor Settings > Export > Android**, and configure the paths:
+
 * **Java SDK Path:** `$PREFIX/lib/jvm/java-21-openjdk` (typically `/data/data/com.termux/files/usr/lib/jvm/java-21-openjdk`)
 * **Android SDK Path:** `$HOME/android-sdk`
 
@@ -504,7 +526,7 @@ Open Godot (`gpu godot`), go to **Editor > Editor Settings > Export > Android**:
 3. **RepoView Repositories (`repos.zip.*`, 5 parts):** Offline GitHub-style local repository browser.
 
 #### 1. Download Split Archives
-```zsh
+```bash
 cd ~/storage/downloads
 BASE_URL="https://github.com/Yerensoncasares/termux-dev-station/releases/download/V1.0.2"
 
@@ -521,11 +543,11 @@ for k in 001 002 003 004 005 006 007 008; do
 done
 ```
 
-#### 2. Storage-Efficient Reassembly and Extraction
-```zsh
+#### 2. Storage-Efficient Reassembly and Extraction (Zero-Temp Overhead with 7z)
+```bash
 cd ~/storage/downloads
 
-# Zero temp file overhead using p7zip:
+# Extract directly using p7zip
 7z x kiwix.zip.001 -o"$HOME/storage/downloads/" && rm -f kiwix.zip.*
 7z x python.zip.001 -o"$HOME/storage/downloads/" && rm -f python.zip.*
 7z x repos.zip.001 -o"$HOME/storage/downloads/" && rm -f repos.zip.*
@@ -539,14 +561,14 @@ cd ~/storage/downloads
 
 ---
 
-## 🕹️ System Automation Scripts (Zsh)
+## 🕹️ System Automation Scripts (Bash)
 
-All scripts reside in `$PREFIX/bin/` and run on **Zsh**.
+All scripts reside in `$PREFIX/bin/` and execute on standard **Bash** for universal compatibility across Termux, NewTermux, and XFCE.
 
 ### 1. System Update Script (`up`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/up"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 set -e
 apt update
 apt list --upgradable
@@ -556,31 +578,34 @@ chmod +x "$PREFIX/bin/up"
 ```
 
 ### 2. Native X11 Graphical Startup (`on`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/on"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 
 termux-wake-lock
-am force-stop com.termux.x11 2>/dev/null || true
-pkill -9 -f termux-x11 2>/dev/null || true
-vgl q 2>/dev/null || true
-pkill -9 -f virgl 2>/dev/null || true
-pkill -9 -f picom 2>/dev/null || true
+am force-stop com.termux.x11 2>/dev/null
+pkill -9 -f termux-x11 2>/dev/null
+vgl q 2>/dev/null
+pkill -9 -f virgl 2>/dev/null
+pkill -9 -f picom 2>/dev/null
 sleep 1
 
-TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+TMPDIR=/data/data/com.termux/files/usr/tmp
 rm -rf "$TMPDIR"/.X11-unix/X* "$TMPDIR"/dbus-* "$TMPDIR"/pulse-* "$HOME"/.cache/sessions/*
 
-# Launch VirGL with Vulkan backend (persists in background)
+# Start graphics server in Vulkan mode (remains alive for the entire session)
 vgl angle=vulkan &
 sleep 2
 
+# Start Termux-X11 and Android activity
 export DISPLAY=:0
-termux-x11 :0 -ac &
+termux-x11 :0 -ac >/dev/null 2>&1 &
 sleep 2
-am start --user 0 -n com.termux.x11/.MainActivity >/dev/null 2>&1 || true
+am start --user 0 -n com.termux.x11/.MainActivity >/dev/null 2>&1
 
-pulseaudio --start --exit-idle-time=-1 2>/dev/null || true
+# Sound server, accessibility fix, and environment variables
+pulseaudio --start --exit-idle-time=-1 2>/dev/null
+export NO_AT_BRIDGE=1
 export LANG=en_US.UTF-8
 export LANGUAGE=en_US.UTF-8
 export LC_ALL=C.UTF-8
@@ -589,43 +614,48 @@ export GALLIUM_DRIVER=llvmpipe
 
 [ -r "$HOME/.Xresources" ] && xrdb "$HOME/.Xresources"
 
+# Clean XFCE launch (Picom starts automatically via autostart)
 dbus-run-session -- startxfce4
 EOF
 chmod +x "$PREFIX/bin/on"
 ```
 
 ### 3. VNC Server Startup (`vnc-on`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/vnc-on"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 
 termux-wake-lock
-export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+export TMPDIR=/data/data/com.termux/files/usr/tmp
 export DISPLAY=:1
 
-vncserver -kill :1 >/dev/null 2>&1 || true
+# 1. Clean previous sockets
+vncserver -kill :1 >/dev/null 2>&1
 rm -rf "$TMPDIR"/.X11-unix/X1 "$TMPDIR"/dbus-* "$TMPDIR"/pulse-* "$HOME"/.vnc/*.pid "$HOME"/.vnc/*.log
 
-vgl q 2>/dev/null || true
-pkill -9 -f virgl 2>/dev/null || true
-sleep 1
-
+# 2. Launch Vulkan graphics server
+vgl q 2>/dev/null
+pkill -9 -f virgl 2>/dev/null
 vgl angle=vulkan &
 sleep 2
+sync
 
-pulseaudio --start --exit-idle-time=-1 2>/dev/null || true
+# 3. Audio
+pulseaudio --start --exit-idle-time=-1 2>/dev/null
 
+# 4. Start VNC server
 vncserver :1 -geometry 1280x720 -depth 24 -localhost no
 echo -e "\n[✓] VNC server started. Connect your viewer to: 127.0.0.1:5901"
+renice -n -10 -p $(pgrep -f vncserver) 2>/dev/null
 EOF
 chmod +x "$PREFIX/bin/vnc-on"
 ```
 
 ### 4. Kiwix Offline Server Launcher (`Kw`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/Kw"
-#!/data/data/com.termux/files/usr/bin/zsh
-setopt local_options nullglob
+#!/data/data/com.termux/files/usr/bin/bash
+shopt -s nullglob
 
 LIBRARY_DIR="$HOME/mi_kiwix_ui"
 LIBRARY_XML="$LIBRARY_DIR/cursos_library.xml"
@@ -641,8 +671,8 @@ command -v fuser >/dev/null 2>&1 && fuser -k "$PORT/tcp" 2>/dev/null || true
 rm -f "$LIBRARY_TMP"
 zims=("$ZIM_PATH"/*.zim)
 
-if (( ${#zims} > 0 )); then
-  echo "[+] Indexing ${#zims} .zim archive(s) from $ZIM_PATH..."
+if [ ${#zims[@]} -gt 0 ]; then
+  echo "[+] Indexing ${#zims[@]} .zim archive(s) from $ZIM_PATH..."
   for zim in "${zims[@]}"; do
     kiwix-manage "$LIBRARY_TMP" add "$zim"
   done
@@ -666,9 +696,9 @@ chmod +x "$PREFIX/bin/Kw"
 ```
 
 ### 5. Python UI Server Launcher (`Py`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/Py"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 
 PORT=8081
 SERVER_PY="$HOME/mi_ui_python/server.py"
@@ -688,10 +718,10 @@ chmod +x "$PREFIX/bin/Py"
 ```
 
 ### 6. RepoView Offline GitHub Session Launcher (`Rp`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/Rp"
-#!/data/data/com.termux/files/usr/bin/zsh
-setopt local_options nullglob
+#!/data/data/com.termux/files/usr/bin/bash
+shopt -s nullglob
 
 PORT=8082
 REPOS_DIR="$HOME/storage/downloads/repos"
@@ -707,13 +737,13 @@ fi
 
 repos=("$REPOS_DIR"/*/)
 
-if (( ${#repos} == 0 )); then
+if [ ${#repos[@]} -eq 0 ]; then
   echo "[!] No repositories found in $REPOS_DIR"
   exit 1
 fi
 
-echo "[+] Launching RepoView server on port $PORT (${#repos} repositories)..."
-repoview --repo "${repos[1]}" --port "$PORT" > /dev/null 2>&1 &
+echo "[+] Launching RepoView server on port $PORT (${#repos[@]} repositories)..."
+repoview --repo "${repos[0]}" --port "$PORT" > /dev/null 2>&1 &
 SERVER_PID=$!
 sleep 2
 
@@ -732,35 +762,38 @@ chmod +x "$PREFIX/bin/Rp"
 ```
 
 ### 7. Clean Shutdown Script (`off`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/off"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 
 termux-wake-unlock
-export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+export TMPDIR=/data/data/com.termux/files/usr/tmp
 
-echo "Shutting down development workstation gracefully..."
+echo "Shutting down development workstation..."
 
-DISPLAY=:0 xfce4-session-logout --logout --fast 2>/dev/null || true
-pkill -TERM -f "xfce4-session|startxfce4|xfwm4|xfdesktop|xfce4-panel|picom" 2>/dev/null || true
-pkill -TERM -f "kiwix-serve|mi_ui_python/server.py|repoview" 2>/dev/null || true
-vncserver -kill :1 >/dev/null 2>&1 || true
-vgl q 2>/dev/null || true
-pulseaudio --kill 2>/dev/null || true
+# 1. Kill XFCE and Compositor
+killall -9 xfce4-session startxfce4 xfwm4 xfdesktop xfce4-panel picom 2>/dev/null
+pkill -9 -f picom 2>/dev/null
 
-sleep 2
+# 2. Stop graphics servers (VNC, X11, and Vulkan)
+vncserver -kill :1 >/dev/null 2>&1
+pkill -9 Xvnc 2>/dev/null
+am force-stop com.termux.x11 2>/dev/null
+pkill -9 -f termux-x11 2>/dev/null
+vgl q 2>/dev/null
+pkill -9 -f virgl 2>/dev/null
 
-pkill -9 -f "xfce4-session|startxfce4|xfwm4|xfdesktop|xfce4-panel|picom" 2>/dev/null || true
-pkill -9 Xvnc 2>/dev/null || true
-am force-stop com.termux.x11 2>/dev/null || true
-pkill -9 -f termux-x11 2>/dev/null || true
-pkill -9 -f virgl 2>/dev/null || true
-pkill -9 dbus-daemon 2>/dev/null || true
+# 3. Stop background services and documentation servers
+killall -9 dbus-daemon 2>/dev/null
+pulseaudio --kill 2>/dev/null
+pkill -9 -f "kiwix-serve" 2>/dev/null
+pkill -9 -f "mi_ui_python/server.py" 2>/dev/null
+pkill -9 -f "repoview" 2>/dev/null
 
-if command -v fuser >/dev/null 2>&1; then
-  fuser -k 8080/tcp 8081/tcp 8082/tcp 2>/dev/null || true
-fi
+# 4. Release network ports
+command -v fuser >/dev/null 2>&1 && fuser -k 8080/tcp 8081/tcp 8082/tcp 2>/dev/null
 
+# 5. Clean runtime sockets and cache
 rm -rf "$TMPDIR"/.X11-unix/X* "$TMPDIR"/dbus-* "$TMPDIR"/pulse-*
 rm -rf "$HOME"/.vnc/*.pid "$HOME"/.vnc/*.log "$HOME"/.cache/sessions/*
 
@@ -770,9 +803,9 @@ chmod +x "$PREFIX/bin/off"
 ```
 
 ### 8. System Deep Cleaner Script (`clean`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/clean"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 
 export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
 echo "Starting Systemic Flow deep storage cleanup..."

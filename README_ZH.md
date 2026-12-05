@@ -27,13 +27,13 @@
 
 本指南打破了必须安装整个 Linux 操作系统（PRoot/Chroot）才能在手机上进行真正编程的迷思。在这里，我们将**原生性能、轻量级编辑器与直接硬件图形加速**结合，构建出 100% 稳定的开发环境。
 
-本指南融合了两个维度的优势：**通俗易懂、配有完整图文实操教程的分步解析**让您透彻理解系统底层发生的变化；同时提供**精准严谨的技术指令与久经实战检验的自动化运维脚本**，彻底释放硬件潜能。
+本指南融合了两个维度的优势：**通俗易懂、配有完整图文实操教程的分步解析**让您透彻理解系统底层发生的变化；同时提供**精准严谨的技术指令与久经实战检验的 Bash 自动化运维脚本**，彻底释放硬件潜能。
 
 ---
 
 ## 💡 项目设计哲学与透明度
 
-我们经历过陈旧过时的网络教程、卡顿低效的模拟器，以及动辄安装臃肿 Linux 镜像却导致系统内存与电池迅速耗尽的黑盒自动化脚本。本项目截然不同：**基于 NewTermux (Zsh) 100% 原生构建**，绝无盲目黑盒操作。
+我们经历过陈旧过时的网络教程、卡顿低效的模拟器，以及动辄安装臃肿 Linux 镜像却导致系统内存与电池迅速耗尽的黑盒自动化脚本。本项目截然不同：**基于 NewTermux / Termux 100% 原生构建**，绝无盲目黑盒操作。
 
 这里没有中间虚拟化损耗，完全依托 Termux 原生生态榨取硬件性能：
 * **Web 与服务端开发：** 完整的 Node.js 与 Python 运行环境，结合 Node-RED 可视化事件驱动流引擎。
@@ -49,7 +49,7 @@
 
 | 现代化 XFCE 桌面 | 核心代码编辑器 (Code OSS) |
 | :---: | :---: |
-| ![XFCE 桌面](./img/xfce-modern-desktop.png) | ![VS Code](./img/vscode-bienvenida.png) |
+| ![Modern XFCE](./img/xfce-modern-desktop.png) | ![VS Code](./img/vscode-bienvenida.png) |
 
 | Godot 4 游戏引擎 (Android 导出) | 自主 AI 智能体 (Antigravity CLI) |
 | :---: | :---: |
@@ -65,11 +65,11 @@
 
 1. [⚡ 混合图形加速架构 (VirGL + Vulkan + ANGLE)](#-混合图形加速架构-virgl--vulkan--angle)
 2. [📋 桌面环境与显示服务器选择](#-桌面环境与显示服务器选择)
-3. [🚀 准备工作：配置 NewTermux (Zsh)](#-准备工作配置-newtermux-zsh)
+3. [🚀 准备工作：配置 NewTermux](#-准备工作配置-newtermux)
 4. [🛠️ 分步安装指南（手动配置）](#️-分步安装指南手动配置)
    * [第 1 阶段：基础系统准备](#第-1-阶段基础系统准备)
    * [第 2 阶段：软件源、系统工具与 VirGL 图形加速层 (Mali GPU)](#第-2-阶段软件源系统工具与-virgl-图形加速层-mali-gpu)
-   * [第 3 阶段：自主 AI 智能体 (Antigravity CLI)、SSH 密钥与 Shell 配置](#第-3-阶段自主-ai-智能体-antigravity-cli-ssh-密钥与-shell-配置)
+   * [第 3 阶段：自主 AI 智能体 (Antigravity CLI)、SSH 密钥与 Shell 环境](#第-3-阶段自主-ai-智能体-antigravity-cli-ssh-密钥与-shell-环境)
    * [第 4 阶段：部署 Node-RED 与磁盘清理](#第-4-阶段部署-node-red-与磁盘清理)
    * [第 5 阶段：安装 XFCE 桌面、显示服务器与核心开发套件](#第-5-阶段安装-xfce-桌面显示服务器与核心开发套件)
    * [第 6 阶段：解决幽灵进程查杀问题 (Android 12+)](#第-6-阶段解决幽灵进程查杀问题-android-12)
@@ -78,11 +78,11 @@
    * [第 9 阶段：在启动项中启用按需 GPU 加速（可选）](#第-9-阶段在启动项中启用按需-gpu-加速可选)
    * [第 10 阶段：Godot 4 套件、原生 Android SDK 目录结构与安全外部编辑器](#第-10-阶段godot-4-套件原生-android-sdk-目录结构与安全外部编辑器)
    * [第 11 阶段：三位一体离线知识库 (Kiwix、Web 文档与 RepoView)](#第-11-阶段三位一体离线知识库-kiwixweb-文档与-repoview)
-5. [🕹️ 系统自动化脚本 (Zsh)](#️-系统自动化脚本-zsh)
+5. [🕹️ 系统自动化脚本 (Bash)](#️-系统自动化脚本-bash)
 6. [📜 开源许可证](#-开源许可证)
-   
+
 ---
-   
+
 ## ⚡ 混合图形加速架构 (VirGL + Vulkan + ANGLE)
 
 不同于绝大多数局限于高通骁龙（Adreno/Turnip）平台的方案，本配置通过原生图形转换链路（`VirGL` -> `ANGLE` -> `Vulkan`），在 **ARM Mali GPU**（联发科天玑/曦力、三星猎户座、紫光展锐）上成功实现了**真实 GPU 硬件加速**。
@@ -106,15 +106,14 @@ Systemic Flow 高性能表现的核心在于**按需隔离架构**：
 * **原生 X11 (`termux-x11-nightly`)：** 通过专属 Android App 直接渲染至屏幕（`DISPLAY=:0`），具备超低输入延迟以及完善的触控与触控笔支持，为日常首选推荐模式。
 * **VNC 服务器 (TigerVNC)：** 适用于无投屏线或无线大屏扩展场景，局域网连接 `127.0.0.1:5901` 即可远程工作。
 
-*安装程序会同时配置两种模式，可自由切换。*
-
 ---
 
-## 🚀 准备工作：配置 NewTermux (Zsh)
+## 🚀 准备工作：配置 NewTermux
 
-本工作站专为 **[NewTermux](https://github.com/Neo-Termux)** (`arm64-v8a`) 量身定制，自带 Zsh 交互优化、命令预测与现代触控按键：
+推荐使用 **[NewTermux](https://github.com/Neo-Termux)** (`arm64-v8a`)，它默认集成了 Zsh 自动建议预测、内置备份/恢复快捷按钮以及现代触控操作体验：
 
-* **为何选择 NewTermux？** 现代化触控界面、专为编程优化的扩展按键栏、原生字体渲染、内置 Zsh 自动补全建议，并完全兼容 `/data/data/com.termux/files/...` 系统路径。
+* **为何选择 NewTermux？** 现代化触控界面、专为编程优化的扩展按键栏、原生字体渲染，并完全兼容 `/data/data/com.termux/files/...` 系统路径。
+* **脚本兼容性：** 本指南中所有系统脚本均采用标准 **Bash** 编写（`#!/data/data/com.termux/files/usr/bin/bash`），确保在 NewTermux (Zsh)、原版 Termux 以及 XFCE 图形快捷方式中具备 100% 兼容性。
 
 ---
 
@@ -123,7 +122,7 @@ Systemic Flow 高性能表现的核心在于**按需隔离架构**：
 ### 第 1 阶段：基础系统准备
 授予存储读取权限，配置本地镜像源（可选）并全量升级系统基础包：
 
-```zsh
+```bash
 termux-setup-storage
 termux-change-repo  # (可选：按需选择更快的本地镜像)
 apt update && apt full-upgrade -y
@@ -132,9 +131,9 @@ apt update && apt full-upgrade -y
 ---
 
 ### 第 2 阶段：软件源、系统工具与 VirGL 图形加速层 (Mali GPU)
-添加核心社区源（`tur-repo`、`x11-repo`），安装进程管理工具（`procps` 包含 `killall` 与 `pkill`，`psmisc` 包含 `fuser`，`p7zip` 用于免临时文件解压分卷），终端美化工具、Kiwix 工具链，并配置基于 ANGLE 和 Vulkan 的 Mali GPU 加速层：
+添加核心社区源（`tur-repo`、`x11-repo`），安装开发工具（包含 `p7zip` 用于免临时文件解压分卷及 `psmisc` 提供 `fuser` 命令）、终端美化工具、Kiwix 工具链，并配置基于 ANGLE 和 Vulkan 的 Mali GPU 加速层：
 
-```zsh
+```bash
 pkg install tur-repo x11-repo -y
 pkg install git unzip p7zip wget curl ripgrep procps psmisc figlet neofetch kiwix-tools android-tools -y
 pkg install virglrenderer virglrenderer-android angle-android vulkan-loader-generic openssl -y
@@ -154,26 +153,26 @@ chmod +x vgl && mv vgl "$PREFIX/bin/"
 
 ---
 
-### 第 3 阶段：自主 AI 智能体 (Antigravity CLI)、SSH 密钥与 Shell 配置
+### 第 3 阶段：自主 AI 智能体 (Antigravity CLI)、SSH 密钥与 Shell 环境
 
 1. **安装 glibc 依赖并部署 Antigravity CLI：**
-   ```zsh
+   ```bash
    pkg install glibc-repo -y
    pkg install glibc ca-certificates resolv-conf -y
    curl -fsSL https://raw.githubusercontent.com/wallentx/antigravity-cli-termux/dev/install.sh | bash
    ```
 
 2. **生成 GitHub SSH 密钥：**
-   ```zsh
+   ```bash
    ssh-keygen -t ed25519 -C "your-github-email@example.com"
    mkdir -p ~/.ssh/agent && chmod 700 ~/.ssh/agent
    cat ~/.ssh/id_ed25519.pub
    ```
 
-3. **配置统一运行环境 (`~/.bashrc` 与 `~/.zshrc`)：**
-   配置中文语言环境（`zh_CN.UTF-8`）、按需 GPU 别名、SSH 守护代理持久化与 24 位真彩色。将配置同步写入两个 Shell，确保 NewTermux (Zsh)、XFCE 以及后台脚本完全共享环境变量：
+3. **配置启动环境 (`~/.bashrc` + 无损同步至 NewTermux)：**
+   我们在 `~/.bashrc` 中配置中文语言环境（`zh_CN.UTF-8`）、按需 GPU 别名、禁用无障碍桥接（`NO_AT_BRIDGE=1` 以消除 Godot 启动卡顿）、持久化 SSH 代理及 Firefox 内存安全限制，并将关键别名安全注入 `~/.zshrc`（绝不覆盖 NewTermux 自带的预测和插件）：
 
-```zsh
+```bash
 cat << 'EOF' > ~/.bashrc
 # 语言环境配置：明确指定中文 UTF-8，确保桌面菜单与系统完美汉化
 export LANG=zh_CN.UTF-8
@@ -182,6 +181,9 @@ export LC_ALL=C.UTF-8
 
 # 3D 大型应用按需 GPU 硬件加速别名 (如：gpu godot)
 alias gpu='env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410'
+
+# 禁用 AT-SPI 无障碍桥接，防止 Godot/GTK 启动时等待 D-Bus 超时卡死 30 秒
+export NO_AT_BRIDGE=1
 
 # Firefox 单进程全局安全限制 (防止触发 Android LMK 内存查杀)
 export MOZ_FORCE_DISABLE_E10S=1
@@ -205,20 +207,29 @@ else
   start_ssh_agent
 fi
 
-# 启用 Starship 24 位真彩色支持
+# 启用 24 位真彩色支持
 export COLORTERM=truecolor
 export TERM=xterm-256color
 
 command -v lsd >/dev/null 2>&1 && alias ls="lsd"
+
+# 非交互式子 Shell 跳过视觉欢迎输出
+[[ $- != *i* ]] && return
 
 clear
 echo 'Systemic Flow Dev Station' | figlet 2>/dev/null || echo 'NewTermux Dev Station'
 neofetch 2>/dev/null || true
 EOF
 
-# 确保 NewTermux (Zsh) 继承完全相同的环境变量与别名
-cp -f ~/.bashrc ~/.zshrc
-source ~/.zshrc
+# 安全地将核心别名与变量注入 NewTermux (Zsh)，不破坏其原生配置
+if [ -f ~/.zshrc ]; then
+  grep -q "alias gpu=" ~/.zshrc || echo "alias gpu='env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410'" >> ~/.zshrc
+  grep -q "NO_AT_BRIDGE" ~/.zshrc || echo "export NO_AT_BRIDGE=1" >> ~/.zshrc
+  grep -q "MOZ_FORCE_DISABLE_E10S" ~/.zshrc || echo "export MOZ_FORCE_DISABLE_E10S=1" >> ~/.zshrc
+  grep -q "export LANG=" ~/.zshrc || echo "export LANG=zh_CN.UTF-8" >> ~/.zshrc
+fi
+
+source ~/.bashrc
 ```
 
 ---
@@ -226,7 +237,7 @@ source ~/.zshrc
 ### 第 4 阶段：部署 Node-RED 与磁盘清理
 部署原生流式自动化控制台（Node-RED），并清理 npm 安装缓存：
 
-```zsh
+```bash
 curl -fsSL -o termux-nodered-native.sh 'https://raw.githubusercontent.com/Yerensoncasares/termux-dev-station/main/termux-nodered-native.sh'
 chmod +x termux-nodered-native.sh
 bash termux-nodered-native.sh
@@ -238,7 +249,7 @@ npm cache clean --force 2>/dev/null || true
 ### 第 5 阶段：安装 XFCE 桌面、显示服务器与核心开发套件
 安装 XFCE4 桌面核心套件、显示服务器（`TigerVNC` 与原生的 `termux-x11-nightly`）、RepoView 以及原生桌面开发套件（PulseAudio 由 XFCE 依赖自动补全）：
 
-```zsh
+```bash
 # 1. 轻量化 XFCE 桌面、窗口合成器与图形服务
 pkg install xfce4 xfce4-goodies xfce4-panel-profiles thunar htop xfce4-places-plugin picom -y
 pkg install tigervnc termux-x11-nightly -y
@@ -258,7 +269,7 @@ pkg clean && apt autoremove --purge -y
 ### 第 6 阶段：解决幽灵进程查杀问题 (Android 12+)
 防止 Android 进程冻结机制在后台切换时误杀编译与服务进程（通过无线调试 / ADB 执行）：
 
-```zsh
+```bash
 adb pair 192.168.xxx.xxx:xxxxx
 adb connect 192.168.xxx.xxx:xxxxx
 adb shell "/system/bin/device_config set_sync_disabled_for_tests persistent"
@@ -271,7 +282,7 @@ adb shell settings put global settings_enable_monitor_phantom_procs false
 ### 第 7 阶段：VNC 启动配置 (`xstartup`)
 若选用 TigerVNC 远程会话（`vnc-on`），初始化配置文件 `~/.vnc/xstartup`：
 
-```zsh
+```bash
 vncserver && vncserver -kill :1
 
 cat << 'EOF' > ~/.vnc/xstartup
@@ -287,15 +298,16 @@ export DISPLAY=:1
 xset s off &
 xset -dpms &
 
-# 中文语言环境与运行路径变量
+# 中文语言环境、无障碍修复与运行路径变量
+export NO_AT_BRIDGE=1
 export LANG=zh_CN.UTF-8
 export LANGUAGE=zh_CN.UTF-8
 export LC_ALL=C.UTF-8
-export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
-export XDG_RUNTIME_DIR="${TMPDIR}"
+export TMPDIR=/data/data/com.termux/files/usr/tmp
+export XDG_RUNTIME_DIR=${TMPDIR}
 
 [ -r "$HOME/.Xresources" ] && xrdb "$HOME/.Xresources"
-exec dbus-launch --exit-with-session startxfce4
+dbus-launch --exit-with-session startxfce4
 EOF
 chmod +x ~/.vnc/xstartup
 ```
@@ -304,15 +316,18 @@ chmod +x ~/.vnc/xstartup
 
 ### 第 8 阶段：视觉定制、资源包部署与 XFCE 界面图文实操
 
-#### 1. 基础主题与字体组件
-```zsh
-pkg install arc-gtk-theme papirus-icon-theme lsd fontconfig-utils -y
+#### 1. 基础主题、字体与 SVG 矢量图标支持 (`librsvg`)
+安装视觉主题包并配置 `librsvg`，随后刷新 `gdk-pixbuf` 缓存，彻底杜绝 GTK 图标加载异常：
+
+```bash
+pkg install arc-gtk-theme papirus-icon-theme lsd fontconfig-utils librsvg -y
+gdk-pixbuf-query-loaders --update-cache
 ```
 
 #### 2. 自动化部署 Assets 资源包 (v1.0.2)
 下载 Systemic Flow v1.0.2 官方发布包，自动展开全套配置（XFCE 任务栏、Picom、GTK 主题、高分辨率图标与应用启动器），并清理临时文件：
 
-```zsh
+```bash
 rm -rf ~/.fonts ~/.themes ~/.icons ~/assets.zip.001 ~/assets
 curl -fL -o ~/assets.zip.001 "https://github.com/Yerensoncasares/termux-dev-station/releases/download/V1.0.2/assets.zip.001"
 unzip -qo ~/assets.zip.001 -d ~/ && rm -f ~/assets.zip.001
@@ -330,13 +345,9 @@ cp -rf ~/assets/docs/mi_kiwix_ui ~/assets/docs/mi_ui_python ~/ 2>/dev/null || tr
 rm -rf ~/assets
 
 # 禁用 XFCE 自带合成器，由 Picom 接管高级窗口淡入淡出动画
-XFWM4_XML="$HOME/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml"
-[ -f "$XFWM4_XML" ] && sed -i 's/name="use_compositing" type="bool" value="true"/name="use_compositing" type="bool" value="false"/' "$XFWM4_XML"
 xfconf-query -c xfwm4 -p /general/use_compositing -s false 2>/dev/null || true
 
-# 修复 Picom 中针对 _GTK_FRAME_EXTENTS 的废弃类型声明警告
-[ -f ~/.config/picom/picom.conf ] && sed -i 's/_GTK_FRAME_EXTENTS@:c/_GTK_FRAME_EXTENTS@/' ~/.config/picom/picom.conf
-source ~/.zshrc
+source ~/.bashrc
 ```
 
 #### 3. XFCE 桌面视觉深度调优图文实操（分步截图）
@@ -345,16 +356,16 @@ source ~/.zshrc
 <summary><strong>阶段 A：基础外观 — GTK 主题、图标与字体（截图 01–06）</strong></summary>
 
 1. 从默认的 XFCE 桌面出发，打开 **应用程序 > 设置 > 设置管理器**：
-   ![默认 XFCE 桌面](./img/01-xfce-default-desktop.png)
-   ![打开设置管理器](./img/02-menu-settings-manager.png)
+   ![Default XFCE Desktop](./img/01-xfce-default-desktop.png)
+   ![Open Settings Manager](./img/02-menu-settings-manager.png)
 2. 点击进入 **外观** 选项：
-   ![外观设置图标](./img/03-settings-appearance-hover.png)
+   ![Appearance Icon](./img/03-settings-appearance-hover.png)
 3. 在 **样式** 选项卡中，选择 **Arc-Dark** 主题：
-   ![选择 Arc-Dark 主题](./img/04-appearance-style-arc-dark.png)
+   ![Select Arc-Dark](./img/04-appearance-style-arc-dark.png)
 4. 在 **图标** 选项卡中，选择 **Papirus**：
-   ![选择 Papirus 图标](./img/05-appearance-icons-papirus.png)
+   ![Select Papirus Icons](./img/05-appearance-icons-papirus.png)
 5. 在 **字体** 选项卡中，将系统字体指定为 **Fira Code Regular**（字号 `10`，DPI `96`）：
-   ![指定 Fira Code 字体](./img/06-appearance-fonts-fira-code.png)
+   ![Select Fira Code Font](./img/06-appearance-fonts-fira-code.png)
 
 </details>
 
@@ -362,10 +373,10 @@ source ~/.zshrc
 <summary><strong>阶段 B：窗口管理器样式 — Xfwm-Gaps 与 macOS 风格按钮（截图 07–09）</strong></summary>
 
 1. 在设置管理器中点击打开 **窗口管理器**：
-   ![窗口管理器图标](./img/07-settings-window-manager-hover.png)
-   ![默认窗口样式](./img/08-window-manager-default-style.png)
+   ![Window Manager Icon](./img/07-settings-window-manager-hover.png)
+   ![Default Window Style](./img/08-window-manager-default-style.png)
 2. 选择 **Xfwm-Gaps** 样式，标题字体设置为 **Fira Code SemiBold (9)**，标题对齐方式设为 **居中**：
-   ![应用 Xfwm-Gaps 窗口样式](./img/09-window-manager-xfwm-gaps.png)
+   ![Xfwm-Gaps Style Applied](./img/09-window-manager-xfwm-gaps.png)
 
 </details>
 
@@ -373,38 +384,38 @@ source ~/.zshrc
 <summary><strong>阶段 C：触控/鼠标指针调校与光标主题（截图 10–13）</strong></summary>
 
 1. 打开 **鼠标和触摸板**：
-   ![鼠标和触摸板设置图标](./img/10-settings-mouse-touchpad-hover.png)
+   ![Mouse and Touchpad Icon](./img/10-settings-mouse-touchpad-hover.png)
 2. 针对 **Lorie mouse**（Termux-X11 指针），将 **加速度** 从 `2.0` 调优至 **`4.0`**，**灵敏度** 从 `4 px` 调整至 **`1 px`**：
-   ![默认 Lorie 鼠标速度](./img/11-mouse-lorie-default-speed.png)
-   ![优化后的 Lorie 鼠标参数](./img/12-mouse-lorie-tuned-speed.png)
+   ![Default Lorie Mouse Speed](./img/11-mouse-lorie-default-speed.png)
+   ![Tuned Lorie Mouse Speed](./img/12-mouse-lorie-tuned-speed.png)
 3. 在 **主题** 选项卡下，选择 **Moga-Candy-Purple** 光标（大小设为 `16`）：
-   ![Moga-Candy-Purple 炫彩光标](./img/13-mouse-cursor-moga-candy-purple.png)
+   ![Moga-Candy-Purple Cursor](./img/13-mouse-cursor-moga-candy-purple.png)
 
 </details>
 
 <details>
 <summary><strong>阶段 D：通过 Thunar 文件管理器导入定制面板配置（截图 14–29）</strong></summary>
 
-1. 在设置管理器中打开 **面板首选项/面板配置管理 (Panel Profiles)**：
-   ![面板配置文件图标](./img/14-settings-panel-profiles-hover.png)
-   ![面板布局方案列表](./img/15-panel-profiles-layouts-list.png)
+1. 在设置管理器中打开 **面板配置管理 (Panel Profiles)**：
+   ![Panel Profiles Icon](./img/14-settings-panel-profiles-hover.png)
+   ![Panel Profiles Layouts](./img/15-panel-profiles-layouts-list.png)
 2. 在桌面上打开 **主文件夹 (Home)**，按下 `Ctrl+H` 开启 **查看 > 显示隐藏文件**：
-   ![打开主文件夹](./img/16-desktop-open-home-thunar.png)
-   ![显示所有隐藏文件夹](./img/17-thunar-show-hidden-files.png)
+   ![Open Home Folder](./img/16-desktop-open-home-thunar.png)
+   ![Show Hidden Files](./img/17-thunar-show-hidden-files.png)
 3. 导航至 `~/.config/xfce4/panel/`，将里面的 `panel.tar.bz2` 压缩包复制并粘贴到 `$HOME` 根目录下：
-   ![定位 .config 目录](./img/18-thunar-select-dot-config.png)
-   ![定位 xfce4 目录](./img/19-thunar-select-xfce4-config.png)
-   ![进入 panel 文件夹](./img/20-thunar-select-panel-folder.png)
-   ![复制 panel.tar.bz2 归档包](./img/21-thunar-copy-panel-archive.png)
-   ![返回 Home 目录](./img/22-thunar-panel-tar-bz2-home-btn.png)
-   ![粘贴至 Home 根目录](./img/23-thunar-paste-panel-in-home.png)
-   ![归档文件就绪](./img/24-thunar-panel-archive-in-home.png)
+   ![Select .config](./img/18-thunar-select-dot-config.png)
+   ![Select xfce4](./img/19-thunar-select-xfce4-config.png)
+   ![Select panel folder](./img/20-thunar-select-panel-folder.png)
+   ![Copy panel.tar.bz2](./img/21-thunar-copy-panel-archive.png)
+   ![Navigate Home](./img/22-thunar-panel-tar-bz2-home-btn.png)
+   ![Paste in Home](./img/23-thunar-paste-panel-in-home.png)
+   ![Archive Ready in Home](./img/24-thunar-panel-archive-in-home.png)
 4. 返回 **面板配置管理** 窗口，点击 **导入 (Import)**，选择 `panel.tar.bz2`，填写配置名称并点击 **应用配置**：
-   ![点击导入按钮](./img/25-panel-profiles-import-button.png)
-   ![选择 panel.tar.bz2 布局文件](./img/26-panel-profiles-select-tar-bz2.png)
-   ![输入备份与配置名称](./img/27-panel-profiles-save-backup-name.png)
-   ![点击应用配置](./img/28-panel-profiles-apply-button.png)
-   ![确认应用现代顶部面板布局](./img/29-panel-profiles-confirm-apply.png)
+   ![Import Panel Profile](./img/25-panel-profiles-import-button.png)
+   ![Select panel.tar.bz2](./img/26-panel-profiles-select-tar-bz2.png)
+   ![Name Imported Panel](./img/27-panel-profiles-save-backup-name.png)
+   ![Apply Configuration](./img/28-panel-profiles-apply-button.png)
+   ![Confirm Apply New Top Panel](./img/29-panel-profiles-confirm-apply.png)
 
 </details>
 
@@ -412,13 +423,13 @@ source ~/.zshrc
 <summary><strong>阶段 E：紧凑型工作区与 Picom 自启动（截图 30–35）</strong></summary>
 
 1. 打开 **工作区**，将 4 个工作区重命名为极简数字（`1`、`2`、`3`、`4`）：
-   ![工作区设置图标](./img/30-settings-workspaces-hover.png)
-   ![重命名工作区标签](./img/31-workspaces-rename-layout.png)
+   ![Workspaces Icon](./img/30-settings-workspaces-hover.png)
+   ![Rename Workspaces](./img/31-workspaces-rename-layout.png)
 2. 打开 **会话和启动 > 应用程序自启动**，确认 **Picom**、`xfce4-notifyd` 及密钥环守护进程处于勾选启用状态：
-   ![会话和启动图标](./img/32-settings-session-startup-hover.png)
-   ![应用程序自启动选项卡](./img/33-session-startup-autostart-tab.png)
-   ![确认 Picom 与通知服务已激活](./img/34-session-autostart-picom-notifyd.png)
-   ![自启动守护服务清单](./img/35-session-autostart-services-list.png)
+   ![Session and Startup Icon](./img/32-settings-session-startup-hover.png)
+   ![Application Autostart Tab](./img/33-session-startup-autostart-tab.png)
+   ![Picom and Notifyd Enabled](./img/34-session-autostart-picom-notifyd.png)
+   ![Background Services List](./img/35-session-autostart-services-list.png)
 
 </details>
 
@@ -426,17 +437,17 @@ source ~/.zshrc
 <summary><strong>阶段 F：个性化壁纸与极简桌面图标设置（截图 36–39）</strong></summary>
 
 1. 打开 **桌面 > 背景**，将 **文件夹** 更改为 **其它...**，选中你的专属个性化壁纸：
-   ![桌面设置图标](./img/36-settings-desktop-hover.png)
-   ![选择壁纸路径](./img/37-desktop-background-select-other.png)
-   ![壁纸成功加载](./img/38-desktop-custom-wallpaper-applied.png)
+   ![Desktop Settings Icon](./img/36-settings-desktop-hover.png)
+   ![Select Wallpaper Folder](./img/37-desktop-background-select-other.png)
+   ![Custom Wallpaper Applied](./img/38-desktop-custom-wallpaper-applied.png)
 2. 切换至 **图标** 选项卡，取消勾选 **主文件夹**、**文件系统**、**回收站** 与 **可移动设备**，保持桌面纯净无杂质：
-   ![隐藏默认桌面图标](./img/39-desktop-hide-default-icons.png)
+   ![Hide Default Desktop Icons](./img/39-desktop-hide-default-icons.png)
 
 </details>
 
 #### 4. Firefox 内存加固配置文件 (`user.js`)
-```zsh
-for profile in ~/.mozilla/firefox/*.default*(N) ~/.mozilla/firefox/*.default-release*(N); do
+```bash
+for profile in ~/.mozilla/firefox/*.default* ~/.mozilla/firefox/*.default-release*; do
   if [ -d "$profile" ]; then
     cat << 'EOF' > "$profile/user.js"
 // === SYSTEMIC FLOW 内存防护配置 ===
@@ -465,7 +476,7 @@ done
 * **Firefox（注入按需 VirGL GPU 硬件加速 + 单进程）：**
   `env MOZ_FORCE_DISABLE_E10S=1 -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410 firefox --single-process %u`
 * **Godot Engine（注入按需 VirGL GPU 硬件加速）：**
-  `env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410 godot %u`
+  `env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410 godot %f`
 
 ---
 
@@ -474,7 +485,7 @@ done
 > **技术要点：** 安装 `apksigner` 时包管理器会自动拉取 **Java 21 OpenJDK** (`openjdk-21`) 依赖。`android-tools` 已在第 2 阶段就绪。Godot 4 在执行首次导出时会自动在本地生成调试签名证书（`debug.keystore`），无需手动创建。
 
 #### 1. 建立工具链与软链接
-```zsh
+```bash
 pkg install apksigner -y
 
 mkdir -p ~/android-sdk/platform-tools ~/android-sdk/build-tools/36.0.0
@@ -486,7 +497,7 @@ ln -sf "$(command -v apksigner)" ~/android-sdk/build-tools/36.0.0/apksigner
 #### 2. 为 Godot 构建专用的安全 Code-OSS 隔离包装器
 当 Godot 挂载 VirGL 运行时（`GALLIUM_DRIVER=virpipe`），其派生的所有子进程会默认继承该变量，导致基于 Electron 的 Code-OSS 启动即崩溃。我们通过包装器隔离清理该环境变量：
 
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/code-oss-safe"
 #!/data/data/com.termux/files/usr/bin/sh
 unset GALLIUM_DRIVER
@@ -514,7 +525,7 @@ chmod +x "$PREFIX/bin/code-oss-safe"
 3. **RepoView 离线代码仓 (`repos.zip.*`，共 5 卷)：** 具备完整代码树展示、差异对比及 Markdown 渲染的本地 GitHub 离线镜像浏览服务。
 
 #### 1. 终端分卷下载
-```zsh
+```bash
 cd ~/storage/downloads
 BASE_URL="https://github.com/Yerensoncasares/termux-dev-station/releases/download/V1.0.2"
 
@@ -531,8 +542,8 @@ for k in 001 002 003 004 005 006 007 008; do
 done
 ```
 
-#### 2. 免临时文件高效重组与解压
-```zsh
+#### 2. 免临时文件高效重组与解压 (7z)
+```bash
 cd ~/storage/downloads
 
 # 利用 p7zip 零临时空间流式解压
@@ -549,14 +560,14 @@ cd ~/storage/downloads
 
 ---
 
-## 🕹️ 系统自动化脚本 (Zsh)
+## 🕹️ 系统自动化脚本 (Bash)
 
-所有运维脚本均归档于 `$PREFIX/bin/` 目录，在终端中直接作为命令运行。
+所有运维脚本均归档于 `$PREFIX/bin/` 目录，统一采用标准 **Bash** 编写，在 Termux、NewTermux 与 XFCE 中均具备完美兼容性。
 
 ### 1. 系统全量升级脚本 (`up`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/up"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 set -e
 apt update
 apt list --upgradable
@@ -566,31 +577,34 @@ chmod +x "$PREFIX/bin/up"
 ```
 
 ### 2. 原生 X11 图形会话启动脚本 (`on`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/on"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 
 termux-wake-lock
-am force-stop com.termux.x11 2>/dev/null || true
-pkill -9 -f termux-x11 2>/dev/null || true
-vgl q 2>/dev/null || true
-pkill -9 -f virgl 2>/dev/null || true
-pkill -9 -f picom 2>/dev/null || true
+am force-stop com.termux.x11 2>/dev/null
+pkill -9 -f termux-x11 2>/dev/null
+vgl q 2>/dev/null
+pkill -9 -f virgl 2>/dev/null
+pkill -9 -f picom 2>/dev/null
 sleep 1
 
-TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+TMPDIR=/data/data/com.termux/files/usr/tmp
 rm -rf "$TMPDIR"/.X11-unix/X* "$TMPDIR"/dbus-* "$TMPDIR"/pulse-* "$HOME"/.cache/sessions/*
 
-# 启动基于 Vulkan 后端的 VirGL 硬件加速守护服务 (全会话持续驻留后台)
+# 启动基于 Vulkan 后端的 VirGL 图形服务 (全会话持续驻留后台)
 vgl angle=vulkan &
 sleep 2
 
+# 启动 Termux-X11 与 Android 视图容器
 export DISPLAY=:0
-termux-x11 :0 -ac &
+termux-x11 :0 -ac >/dev/null 2>&1 &
 sleep 2
-am start --user 0 -n com.termux.x11/.MainActivity >/dev/null 2>&1 || true
+am start --user 0 -n com.termux.x11/.MainActivity >/dev/null 2>&1
 
-pulseaudio --start --exit-idle-time=-1 2>/dev/null || true
+# 启动音频服务、无障碍卡顿修复与环境变量
+pulseaudio --start --exit-idle-time=-1 2>/dev/null
+export NO_AT_BRIDGE=1
 export LANG=zh_CN.UTF-8
 export LANGUAGE=zh_CN.UTF-8
 export LC_ALL=C.UTF-8
@@ -599,43 +613,48 @@ export GALLIUM_DRIVER=llvmpipe
 
 [ -r "$HOME/.Xresources" ] && xrdb "$HOME/.Xresources"
 
+# 纯净启动 XFCE 会话 (Picom 动画合成器由自启服务拉起)
 dbus-run-session -- startxfce4
 EOF
 chmod +x "$PREFIX/bin/on"
 ```
 
 ### 3. VNC 远程会话启动脚本 (`vnc-on`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/vnc-on"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 
 termux-wake-lock
-export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+export TMPDIR=/data/data/com.termux/files/usr/tmp
 export DISPLAY=:1
 
-vncserver -kill :1 >/dev/null 2>&1 || true
+# 1. 清理残留套接字
+vncserver -kill :1 >/dev/null 2>&1
 rm -rf "$TMPDIR"/.X11-unix/X1 "$TMPDIR"/dbus-* "$TMPDIR"/pulse-* "$HOME"/.vnc/*.pid "$HOME"/.vnc/*.log
 
-vgl q 2>/dev/null || true
-pkill -9 -f virgl 2>/dev/null || true
-sleep 1
-
+# 2. 启动 Vulkan 图形后端
+vgl q 2>/dev/null
+pkill -9 -f virgl 2>/dev/null
 vgl angle=vulkan &
 sleep 2
+sync
 
-pulseaudio --start --exit-idle-time=-1 2>/dev/null || true
+# 3. 音频初始化
+pulseaudio --start --exit-idle-time=-1 2>/dev/null
 
+# 4. 启动 VNC 监听服务
 vncserver :1 -geometry 1280x720 -depth 24 -localhost no
 echo -e "\n[✓] VNC 服务已就绪，请连接客户端至：127.0.0.1:5901"
+renice -n -10 -p $(pgrep -f vncserver) 2>/dev/null
 EOF
 chmod +x "$PREFIX/bin/vnc-on"
 ```
 
 ### 4. Kiwix 离线文档管理脚本 (`Kw`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/Kw"
-#!/data/data/com.termux/files/usr/bin/zsh
-setopt local_options nullglob
+#!/data/data/com.termux/files/usr/bin/bash
+shopt -s nullglob
 
 LIBRARY_DIR="$HOME/mi_kiwix_ui"
 LIBRARY_XML="$LIBRARY_DIR/cursos_library.xml"
@@ -651,8 +670,8 @@ command -v fuser >/dev/null 2>&1 && fuser -k "$PORT/tcp" 2>/dev/null || true
 rm -f "$LIBRARY_TMP"
 zims=("$ZIM_PATH"/*.zim)
 
-if (( ${#zims} > 0 )); then
-  echo "[+] 正在扫描并索引 $ZIM_PATH 目录下的 ${#zims} 个 .zim 知识包..."
+if [ ${#zims[@]} -gt 0 ]; then
+  echo "[+] 正在扫描并索引 $ZIM_PATH 目录下的 ${#zims[@]} 个 .zim 知识包..."
   for zim in "${zims[@]}"; do
     kiwix-manage "$LIBRARY_TMP" add "$zim"
   done
@@ -676,9 +695,9 @@ chmod +x "$PREFIX/bin/Kw"
 ```
 
 ### 5. Python 离线文档服务管理脚本 (`Py`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/Py"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 
 PORT=8081
 SERVER_PY="$HOME/mi_ui_python/server.py"
@@ -698,10 +717,10 @@ chmod +x "$PREFIX/bin/Py"
 ```
 
 ### 6. RepoView 离线代码仓服务脚本 (`Rp`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/Rp"
-#!/data/data/com.termux/files/usr/bin/zsh
-setopt local_options nullglob
+#!/data/data/com.termux/files/usr/bin/bash
+shopt -s nullglob
 
 PORT=8082
 REPOS_DIR="$HOME/storage/downloads/repos"
@@ -717,13 +736,13 @@ fi
 
 repos=("$REPOS_DIR"/*/)
 
-if (( ${#repos} == 0 )); then
+if [ ${#repos[@]} -eq 0 ]; then
   echo "[!] $REPOS_DIR 目录下未发现 Git 仓库。"
   exit 1
 fi
 
-echo "[+] 正在启动 RepoView 服务至端口 $PORT (共发现 ${#repos} 个仓库)..."
-repoview --repo "${repos[1]}" --port "$PORT" > /dev/null 2>&1 &
+echo "[+] 正在启动 RepoView 服务至端口 $PORT (共发现 ${#repos[@]} 个仓库)..."
+repoview --repo "${repos[0]}" --port "$PORT" > /dev/null 2>&1 &
 SERVER_PID=$!
 sleep 2
 
@@ -742,35 +761,38 @@ chmod +x "$PREFIX/bin/Rp"
 ```
 
 ### 7. 一键安全关机脚本 (`off`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/off"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 
 termux-wake-unlock
-export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+export TMPDIR=/data/data/com.termux/files/usr/tmp
 
 echo "正在关闭开发工作站并安全释放资源..."
 
-DISPLAY=:0 xfce4-session-logout --logout --fast 2>/dev/null || true
-pkill -TERM -f "xfce4-session|startxfce4|xfwm4|xfdesktop|xfce4-panel|picom" 2>/dev/null || true
-pkill -TERM -f "kiwix-serve|mi_ui_python/server.py|repoview" 2>/dev/null || true
-vncserver -kill :1 >/dev/null 2>&1 || true
-vgl q 2>/dev/null || true
-pulseaudio --kill 2>/dev/null || true
+# 1. 彻底退出 XFCE 桌面会话与合成器
+killall -9 xfce4-session startxfce4 xfwm4 xfdesktop xfce4-panel picom 2>/dev/null
+pkill -9 -f picom 2>/dev/null
 
-sleep 2
+# 2. 终止所有图形服务器 (VNC、X11 与 Vulkan/VirGL)
+vncserver -kill :1 >/dev/null 2>&1
+pkill -9 Xvnc 2>/dev/null
+am force-stop com.termux.x11 2>/dev/null
+pkill -9 -f termux-x11 2>/dev/null
+vgl q 2>/dev/null
+pkill -9 -f virgl 2>/dev/null
 
-pkill -9 -f "xfce4-session|startxfce4|xfwm4|xfdesktop|xfce4-panel|picom" 2>/dev/null || true
-pkill -9 Xvnc 2>/dev/null || true
-am force-stop com.termux.x11 2>/dev/null || true
-pkill -9 -f termux-x11 2>/dev/null || true
-pkill -9 -f virgl 2>/dev/null || true
-pkill -9 dbus-daemon 2>/dev/null || true
+# 3. 关闭后台守护服务与本地文档服务端
+killall -9 dbus-daemon 2>/dev/null
+pulseaudio --kill 2>/dev/null
+pkill -9 -f "kiwix-serve" 2>/dev/null
+pkill -9 -f "mi_ui_python/server.py" 2>/dev/null
+pkill -9 -f "repoview" 2>/dev/null
 
-if command -v fuser >/dev/null 2>&1; then
-  fuser -k 8080/tcp 8081/tcp 8082/tcp 2>/dev/null || true
-fi
+# 4. 强制释放本地监听网络端口
+command -v fuser >/dev/null 2>&1 && fuser -k 8080/tcp 8081/tcp 8082/tcp 2>/dev/null
 
+# 5. 深度清理临时套接字缓存文件
 rm -rf "$TMPDIR"/.X11-unix/X* "$TMPDIR"/dbus-* "$TMPDIR"/pulse-*
 rm -rf "$HOME"/.vnc/*.pid "$HOME"/.vnc/*.log "$HOME"/.cache/sessions/*
 
@@ -780,10 +802,9 @@ chmod +x "$PREFIX/bin/off"
 ```
 
 ### 8. 系统深度空间清理脚本 (`clean`)
-一键清除系统包缓存、清理孤立无用依赖、重置 npm 与 pip 缓存、排空临时运行时套接字并清除浏览器冗余缓存，将系统长期控制在 7 GB 以内：
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/clean"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 
 export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
 echo "正在启动 Systemic Flow 存储深度清理程序..."

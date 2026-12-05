@@ -23,17 +23,17 @@
 
 </div>
 
-Seja bem-vindo! Se você já quis transformar seu dispositivo Android (no modo Samsung DeX, conectado a um monitor externo ou diretamente no seu celular/tablet) em um verdadeiro computador de desenvolvimento e engenharia sem root, pesadas camadas de emulação, nem scripts mágicos obscuros, você está no lugar certo.
+Seja bem-vindo! Se você já quis transformar seu dispositivo Android (no modo Samsung DeX, conectado a um monitor externo ou diretamente no seu celular/tablet) em um verdadeiro computador de desenvolvimento e engenharia sem necessidade de root, pesadas camadas de emulação, nem scripts mágicos obscuros, você está no lugar certo.
 
 Este guia quebra o mito de que você precisa emular sistemas operacionais inteiros (PRoot/Chroot) para programar de verdade em um smartphone. Aqui combinamos **execução nativa, editores leves e aceleração gráfica direta por hardware** para construir um ambiente 100% estável.
 
-Este projeto entrega o melhor de dois mundos: uma **explicação transparente e passo a passo acompanhada de tutoriais visuais completos** para que você entenda cada alteração realizada no sistema, juntamente com **comandos precisos e scripts de automação testados em batalha** prontos para extrair o máximo do seu hardware.
+Este projeto entrega o melhor de dois mundos: uma **explicação transparente e passo a passo acompanhada de tutoriais visuais completos** para que você entenda cada alteração realizada no sistema, juntamente com **comandos precisos e scripts de automação em Bash testados em batalha** prontos para extrair o máximo do seu hardware.
 
 ---
 
 ## 💡 Filosofia do Projeto e Transparência
 
-Percorremos o caminho de testar tutoriais desatualizados, emuladores lentos e scripts de caixa-preta que instalam distribuições Linux infladas, degradando a memória e a bateria do dispositivo sem explicação. Este guia é diferente: **ele roda 100% nativamente no NewTermux (Zsh)** com zero automações cegas.
+Percorremos o caminho de testar tutoriais desatualizados, emuladores lentos e scripts de caixa-preta que instalam distribuições Linux infladas, degradando a memória e a bateria do dispositivo sem explicação. Este guia é diferente: **ele roda 100% nativamente no NewTermux / Termux** com zero automações cegas.
 
 Não há camadas intermediárias de virtualização. Aproveitamos o ambiente direto do Termux para extrair o desempenho máximo:
 * **Desenvolvimento Web e Servidores:** Ambiente completo com Node.js, Python e automações visuais com Node-RED.
@@ -65,11 +65,11 @@ Não há camadas intermediárias de virtualização. Aproveitamos o ambiente dir
 
 1. [⚡ Arquitetura Híbrida de Aceleração (VirGL + Vulkan + ANGLE)](#-arquitetura-híbrida-de-aceleração-virgl--vulkan--angle)
 2. [📋 Ambiente e Servidor Gráfico](#-ambiente-e-servidor-gráfico)
-3. [🚀 Passo Prévio: Preparando o NewTermux (Zsh)](#-passo-prévio-preparando-o-newtermux-zsh)
+3. [🚀 Passo Prévio: Preparando o NewTermux](#-passo-prévio-preparando-o-newtermux)
 4. [🛠️ Guia de Instalação Passo a Passo (Manual)](#️-guia-de-instalação-passo-a-passo-manual)
    * [Fase 1: Preparação do Sistema Base](#fase-1-preparação-do-sistema-base)
    * [Fase 2: Repositórios, Utilitários do Sistema e Camada de Aceleração Gráfica (VirGL)](#fase-2-repositórios-utilitários-do-sistema-e-camada-de-aceleração-gráfica-virgl)
-   * [Fase 3: Assistente de IA Autônomo (Antigravity CLI), Chaves SSH e Perfis de Shell](#fase-3-assistente-de-ia-autônomo-antigravity-cli-chaves-ssh-e-perfis-de-shell)
+   * [Fase 3: Assistente de IA Autônomo (Antigravity CLI), Chaves SSH e Ambiente Shell](#fase-3-assistente-de-ia-autônomo-antigravity-cli-chaves-ssh-e-ambiente-shell)
    * [Fase 4: Implantação do Node-RED e Limpeza de Espaço](#fase-4-implantação-do-node-red-e-limpeza-de-espaço)
    * [Fase 5: Instalação do Desktop XFCE, Servidores Gráficos e Suíte de Desenvolvimento](#fase-5-instalação-do-desktop-xfce-servidores-gráficos-e-suíte-de-desenvolvimento)
    * [Fase 6: Solução para o Bloqueio de Processos Fantasma (Android 12+)](#fase-6-solução-para-o-bloqueio-de-processos-fantasma-android-12)
@@ -78,7 +78,7 @@ Não há camadas intermediárias de virtualização. Aproveitamos o ambiente dir
    * [Fase 9: Habilitar Aceleração de GPU nos Lançadores (Opcional)](#fase-9-habilitar-aceleração-de-gpu-nos-lançadores-opcional)
    * [Fase 10: Suíte Godot 4, Estrutura do Android SDK e Editor Externo Seguro](#fase-10-suíte-godot-4-estrutura-do-android-sdk-e-editor-externo-seguro)
    * [Fase 11: Tríade de Conhecimento Offline (Kiwix, Web Docs e RepoView)](#fase-11-tríade-de-conhecimento-offline-kiwix-web-docs-e-repoview)
-5. [🕹️ Scripts de Automação do Sistema (Zsh)](#️-scripts-de-automação-do-sistema-zsh)
+5. [🕹️ Scripts de Automação do Sistema (Bash)](#️-scripts-de-automação-do-sistema-bash)
 6. [📜 Licença](#-licença)
 
 ---
@@ -108,11 +108,12 @@ Para maximizar a duração da bateria e a multitarefa em dispositivos com recurs
 
 ---
 
-## 🚀 Passo Prévio: Preparando o NewTermux (Zsh)
+## 🚀 Passo Prévio: Preparando o NewTermux
 
-Esta estação de trabalho foi construída para o **[NewTermux](https://github.com/Neo-Termux)** (`arm64-v8a`), que fornece ergonomia Zsh nativa, predição de comandos integrada e botões de toque modernos:
+Recomendamos o **[NewTermux](https://github.com/Neo-Termux)** (`arm64-v8a`), que já vem pré-configurado com sugestões automáticas no Zsh, botões integrados de backup/restauração e controles táteis modernos:
 
-* **Por que o NewTermux?** Interface tátil modernizada, barra de ferramentas com teclas estendidas otimizada para programação, renderização de fontes aprimorada, sugestões automáticas no Zsh e compatibilidade total com as rotas `/data/data/com.termux/files/...`.
+* **Por que o NewTermux?** Interface tátil modernizada, barra de ferramentas com teclas estendidas otimizada para programação, renderização de fontes aprimorada e compatibilidade binária total com os caminhos `/data/data/com.termux/files/...`.
+* **Compatibilidade de Scripts:** Todos os scripts do sistema neste guia usam **Bash** padrão (`#!/data/data/com.termux/files/usr/bin/bash`), garantindo 100% de compatibilidade tanto no NewTermux (Zsh) quanto no Termux clássico e nos lançadores gráficos do XFCE.
 
 ---
 
@@ -121,7 +122,7 @@ Esta estação de trabalho foi construída para o **[NewTermux](https://github.c
 ### Fase 1: Preparação do Sistema Base
 Conceda permissões de armazenamento, selecione opcionalmente um espelho local rápido e atualize completamente os pacotes do sistema:
 
-```zsh
+```bash
 termux-setup-storage
 termux-change-repo  # (Opcional: selecione espelhos mais rápidos)
 apt update && apt full-upgrade -y
@@ -130,9 +131,9 @@ apt update && apt full-upgrade -y
 ---
 
 ### Fase 2: Repositórios, Utilitários do Sistema e Camada de Aceleração Gráfica (VirGL)
-Adicione os repositórios comunitários essenciais (`tur-repo`, `x11-repo`), ferramentas de desenvolvimento (incluindo `psmisc` para `fuser` e `p7zip` para extração de arquivos divididos sem arquivos temporários), decorações de terminal (`figlet`, `neofetch`), o servidor Kiwix e a camada de tradução Vulkan/ANGLE:
+Adicione os repositórios comunitários essenciais (`tur-repo`, `x11-repo`), ferramentas de desenvolvimento (incluindo `p7zip` para extração de arquivos divididos sem arquivos temporários e `psmisc` para `fuser`), decorações de terminal (`figlet`, `neofetch`), o servidor Kiwix e a camada de tradução Vulkan/ANGLE:
 
-```zsh
+```bash
 pkg install tur-repo x11-repo -y
 pkg install git unzip p7zip wget curl ripgrep procps psmisc figlet neofetch kiwix-tools android-tools -y
 pkg install virglrenderer virglrenderer-android angle-android vulkan-loader-generic openssl -y
@@ -152,26 +153,26 @@ chmod +x vgl && mv vgl "$PREFIX/bin/"
 
 ---
 
-### Fase 3: Assistente de IA Autônomo (Antigravity CLI), Chaves SSH e Perfis de Shell
+### Fase 3: Assistente de IA Autônomo (Antigravity CLI), Chaves SSH e Ambiente Shell
 
 1. **Instalar dependências glibc e implantar o Antigravity CLI:**
-   ```zsh
+   ```bash
    pkg install glibc-repo -y
    pkg install glibc ca-certificates resolv-conf -y
    curl -fsSL https://raw.githubusercontent.com/wallentx/antigravity-cli-termux/dev/install.sh | bash
    ```
 
 2. **Gerar Chave SSH para o GitHub:**
-   ```zsh
+   ```bash
    ssh-keygen -t ed25519 -C "seu-email-do-github@exemplo.com"
    mkdir -p ~/.ssh/agent && chmod 700 ~/.ssh/agent
    cat ~/.ssh/id_ed25519.pub
    ```
 
-3. **Configurar Ambiente de Inicialização (`~/.bashrc` e `~/.zshrc`):**
-   Configuramos a localização explícita em português (`pt_BR.UTF-8`), o alias de GPU sob demanda, agente SSH persistente e cores True Color. Gravamos a configuração em ambos os shells para que NewTermux (Zsh), XFCE e os scripts em segundo plano compartilhem as mesmas variáveis:
+3. **Configurar Ambiente de Inicialização (`~/.bashrc` + Sincronização Segura com o NewTermux):**
+   Configuramos a localização explícita em português (`pt_BR.UTF-8`), o alias de GPU sob demanda, a desativação da ponte de acessibilidade (`NO_AT_BRIDGE=1`), o agente SSH persistente e os limites do Firefox no `~/.bashrc`. Em seguida, injetamos apenas os aliases e variáveis-chave no `~/.zshrc` sem destruir as predições nem os plugins nativos do NewTermux:
 
-```zsh
+```bash
 cat << 'EOF' > ~/.bashrc
 # Localização: Idioma português explícito para que o sistema e menus fiquem traduzidos
 export LANG=pt_BR.UTF-8
@@ -180,6 +181,9 @@ export LC_ALL=C.UTF-8
 
 # Alias para habilitar GPU sob demanda em apps 3D (ex: gpu godot)
 alias gpu='env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410'
+
+# Evitar travamentos de 30s pelo barramento de acessibilidade no Godot/GTK
+export NO_AT_BRIDGE=1
 
 # Rede de segurança monoprocesso para o Firefox (evita travamentos por falta de RAM)
 export MOZ_FORCE_DISABLE_E10S=1
@@ -203,20 +207,29 @@ else
   start_ssh_agent
 fi
 
-# Suporte True Color de 24 bits para Starship
+# Suporte True Color de 24 bits
 export COLORTERM=truecolor
 export TERM=xterm-256color
 
 command -v lsd >/dev/null 2>&1 && alias ls="lsd"
+
+# Omitir saudação visual em sub-shells não interativas
+[[ $- != *i* ]] && return
 
 clear
 echo 'Systemic Flow Dev Station' | figlet 2>/dev/null || echo 'NewTermux Dev Station'
 neofetch 2>/dev/null || true
 EOF
 
-# Garantir que o NewTermux (Zsh) herde exatamente o mesmo ambiente e alias
-cp -f ~/.bashrc ~/.zshrc
-source ~/.zshrc
+# Expor aliases e variáveis-chave no NewTermux (Zsh) sem quebrar sua configuração nativa
+if [ -f ~/.zshrc ]; then
+  grep -q "alias gpu=" ~/.zshrc || echo "alias gpu='env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410'" >> ~/.zshrc
+  grep -q "NO_AT_BRIDGE" ~/.zshrc || echo "export NO_AT_BRIDGE=1" >> ~/.zshrc
+  grep -q "MOZ_FORCE_DISABLE_E10S" ~/.zshrc || echo "export MOZ_FORCE_DISABLE_E10S=1" >> ~/.zshrc
+  grep -q "export LANG=" ~/.zshrc || echo "export LANG=pt_BR.UTF-8" >> ~/.zshrc
+fi
+
+source ~/.bashrc
 ```
 
 ---
@@ -224,7 +237,7 @@ source ~/.zshrc
 ### Fase 4: Implantação do Node-RED e Limpeza de Espaço
 Implante a plataforma leve de automação orientada a eventos (Node-RED) e execute a limpeza da memória cache do npm:
 
-```zsh
+```bash
 curl -fsSL -o termux-nodered-native.sh 'https://raw.githubusercontent.com/Yerensoncasares/termux-dev-station/main/termux-nodered-native.sh'
 chmod +x termux-nodered-native.sh
 bash termux-nodered-native.sh
@@ -236,7 +249,7 @@ npm cache clean --force 2>/dev/null || true
 ### Fase 5: Instalação do Desktop XFCE, Servidores Gráficos e Suíte de Desenvolvimento
 Instalamos os pacotes essenciais do ambiente gráfico XFCE4, servidores de exibição (`TigerVNC` e `termux-x11-nightly`), RepoView e a suíte de desenvolvimento nativa (PulseAudio é resolvido automaticamente pelo XFCE):
 
-```zsh
+```bash
 # 1. Desktop XFCE leve, compositor e servidores gráficos
 pkg install xfce4 xfce4-goodies xfce4-panel-profiles thunar htop xfce4-places-plugin picom -y
 pkg install tigervnc termux-x11-nightly -y
@@ -256,7 +269,7 @@ pkg clean && apt autoremove --purge -y
 ### Fase 6: Solução para o Bloqueio de Processos Fantasma (Android 12+)
 Evite que o Android encerre seus processos em segundo plano ao alternar entre aplicativos (execute via Depuração Sem Fio / ADB):
 
-```zsh
+```bash
 adb pair 192.168.xxx.xxx:xxxxx
 adb connect 192.168.xxx.xxx:xxxxx
 adb shell "/system/bin/device_config set_sync_disabled_for_tests persistent"
@@ -269,7 +282,7 @@ adb shell settings put global settings_enable_monitor_phantom_procs false
 ### Fase 7: Configuração de Inicialização (`xstartup` para VNC)
 Para sessões com o TigerVNC (`vnc-on`), inicialize seu arquivo de configuração em `~/.vnc/xstartup`:
 
-```zsh
+```bash
 vncserver && vncserver -kill :1
 
 cat << 'EOF' > ~/.vnc/xstartup
@@ -285,15 +298,16 @@ export DISPLAY=:1
 xset s off &
 xset -dpms &
 
-# Localização em português e diretórios de execução
+# Localização em português, desativação do AT-Bridge e diretórios de execução
+export NO_AT_BRIDGE=1
 export LANG=pt_BR.UTF-8
 export LANGUAGE=pt_BR.UTF-8
 export LC_ALL=C.UTF-8
-export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
-export XDG_RUNTIME_DIR="${TMPDIR}"
+export TMPDIR=/data/data/com.termux/files/usr/tmp
+export XDG_RUNTIME_DIR=${TMPDIR}
 
 [ -r "$HOME/.Xresources" ] && xrdb "$HOME/.Xresources"
-exec dbus-launch --exit-with-session startxfce4
+dbus-launch --exit-with-session startxfce4
 EOF
 chmod +x ~/.vnc/xstartup
 ```
@@ -302,15 +316,18 @@ chmod +x ~/.vnc/xstartup
 
 ### Fase 8: Personalização Visual, Assets e Passo a Passo Visual do XFCE
 
-#### 1. Temas Base e Fontes
-```zsh
-pkg install arc-gtk-theme papirus-icon-theme lsd fontconfig-utils -y
+#### 1. Temas Base, Fontes e Suporte SVG (`librsvg`)
+Instalamos os temas visuais junto com `librsvg` e atualizamos o cache do `gdk-pixbuf` para evitar erros de carregamento de ícones no GTK:
+
+```bash
+pkg install arc-gtk-theme papirus-icon-theme lsd fontconfig-utils librsvg -y
+gdk-pixbuf-query-loaders --update-cache
 ```
 
 #### 2. Implantação Automatizada de Assets (v1.0.2)
 Baixe o pacote oficial da Systemic Flow v1.0.2, aplique as configurações completas (painéis XFCE, Picom, temas GTK e ícones personalizados) e remova os arquivos temporários:
 
-```zsh
+```bash
 rm -rf ~/.fonts ~/.themes ~/.icons ~/assets.zip.001 ~/assets
 curl -fL -o ~/assets.zip.001 "https://github.com/Yerensoncasares/termux-dev-station/releases/download/V1.0.2/assets.zip.001"
 unzip -qo ~/assets.zip.001 -d ~/ && rm -f ~/assets.zip.001
@@ -327,14 +344,10 @@ update-desktop-database ~/.local/share/applications/ 2>/dev/null || true
 cp -rf ~/assets/docs/mi_kiwix_ui ~/assets/docs/mi_ui_python ~/ 2>/dev/null || true
 rm -rf ~/assets
 
-# Desativar compositor nativo do XFCE para que o Picom assuma o controle
-XFWM4_XML="$HOME/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml"
-[ -f "$XFWM4_XML" ] && sed -i 's/name="use_compositing" type="bool" value="true"/name="use_compositing" type="bool" value="false"/' "$XFWM4_XML"
+# Desativar compositor nativo do XFCE para que o Picom assuma o controle sem conflitos
 xfconf-query -c xfwm4 -p /general/use_compositing -s false 2>/dev/null || true
 
-# Corrigir aviso do especificador :c no Picom
-[ -f ~/.config/picom/picom.conf ] && sed -i 's/_GTK_FRAME_EXTENTS@:c/_GTK_FRAME_EXTENTS@/' ~/.config/picom/picom.conf
-source ~/.zshrc
+source ~/.bashrc
 ```
 
 #### 3. Passo a Passo Visual de Personalização do XFCE (Capturas Etapa por Etapa)
@@ -432,17 +445,17 @@ source ~/.zshrc
 
 </details>
 
-#### 4. Perfil de Blindagem de Memória para o Firefox (`user.js`)
-```zsh
-for profile in ~/.mozilla/firefox/*.default*(N) ~/.mozilla/firefox/*.default-release*(N); do
+#### 4. Perfil de Blindaje de Memória para o Firefox (`user.js`)
+```bash
+for profile in ~/.mozilla/firefox/*.default* ~/.mozilla/firefox/*.default-release*; do
   if [ -d "$profile" ]; then
     cat << 'EOF' > "$profile/user.js"
 // === BLINDAGEM DE MEMÓRIA SYSTEMIC FLOW ===
 user_pref("browser.cache.memory.enable", true);
-user_pref("browser.cache.memory.capacity", 32768);
-user_pref("browser.sessionhistory.max_total_viewers", 1);
+user_pref("browser.cache.memory.capacity", 32768); // Limitar cache em RAM a 32MB
+user_pref("browser.sessionhistory.max_total_viewers", 1); // Desativar bfcache
 user_pref("browser.sessionhistory.max_entries", 10);
-user_pref("browser.tabs.unloadOnLowMemory", true);
+user_pref("browser.tabs.unloadOnLowMemory", true); // Suspender abas inativas
 user_pref("media.memory_cache_max_size", 16384);
 user_pref("extensions.pocket.enabled", false);
 user_pref("toolkit.telemetry.enabled", false);
@@ -463,7 +476,7 @@ Edite os lançadores no Menu Whisker (clique com o botão direito > **Editar apl
 * **Firefox (GPU VirGL sob demanda + monoprocesso):**
   `env MOZ_FORCE_DISABLE_E10S=1 -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410 firefox --single-process %u`
 * **Godot Engine (GPU VirGL sob demanda):**
-  `env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410 godot %u`
+  `env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410 godot %f`
 
 ---
 
@@ -472,7 +485,7 @@ Edite os lançadores no Menu Whisker (clique com o botão direito > **Editar apl
 > **Nota Técnica:** Instalar o `apksigner` instala automaticamente o **Java 21 OpenJDK** (`openjdk-21`). O `android-tools` já foi instalado na Fase 2. A Godot gera sua chave de depuração (`debug.keystore`) automaticamente ao exportar.
 
 #### 1. Preparar Ferramentas e Links Simbólicos
-```zsh
+```bash
 pkg install apksigner -y
 
 mkdir -p ~/android-sdk/platform-tools ~/android-sdk/build-tools/36.0.0
@@ -482,7 +495,9 @@ ln -sf "$(command -v apksigner)" ~/android-sdk/build-tools/36.0.0/apksigner
 ```
 
 #### 2. Criar Wrapper Seguro para o Code-OSS na Godot
-```zsh
+Como a Godot roda com GPU ativa (`GALLIUM_DRIVER=virpipe`), qualquer subprocesso filho herda essa variável. Aplicativos Electron (Code-OSS) travam ao herdar o VirGL. Criamos um wrapper permanente:
+
+```bash
 cat << 'EOF' > "$PREFIX/bin/code-oss-safe"
 #!/data/data/com.termux/files/usr/bin/sh
 unset GALLIUM_DRIVER
@@ -510,7 +525,7 @@ Abra a Godot (`gpu godot`), vá em **Editor > Configurações do Editor > Export
 3. **Repositórios Locais do RepoView (`repos.zip.*`, 5 partes):** Navegador local de repositórios estilo GitHub sem internet.
 
 #### 1. Baixar Arquivos Divididos
-```zsh
+```bash
 cd ~/storage/downloads
 BASE_URL="https://github.com/Yerensoncasares/termux-dev-station/releases/download/V1.0.2"
 
@@ -528,7 +543,7 @@ done
 ```
 
 #### 2. Reconstrução e Extração Eficiente (Zero Arquivos Temporários com 7z)
-```zsh
+```bash
 cd ~/storage/downloads
 
 # Extração direta usando p7zip
@@ -545,14 +560,14 @@ cd ~/storage/downloads
 
 ---
 
-## 🕹️ Scripts de Automação do Sistema (Zsh)
+## 🕹️ Scripts de Automação do Sistema (Bash)
 
-Todos os scripts ficam em `$PREFIX/bin/` e rodam sobre o **Zsh**.
+Todos os scripts residem em `$PREFIX/bin/` e executam em **Bash** padrão para garantir compatibilidade máxima entre Termux, NewTermux e XFCE.
 
 ### 1. Script de Atualização do Sistema (`up`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/up"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 set -e
 apt update
 apt list --upgradable
@@ -562,31 +577,34 @@ chmod +x "$PREFIX/bin/up"
 ```
 
 ### 2. Inicialização Gráfica X11 Nativa (`on`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/on"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 
 termux-wake-lock
-am force-stop com.termux.x11 2>/dev/null || true
-pkill -9 -f termux-x11 2>/dev/null || true
-vgl q 2>/dev/null || true
-pkill -9 -f virgl 2>/dev/null || true
-pkill -9 -f picom 2>/dev/null || true
+am force-stop com.termux.x11 2>/dev/null
+pkill -9 -f termux-x11 2>/dev/null
+vgl q 2>/dev/null
+pkill -9 -f virgl 2>/dev/null
+pkill -9 -f picom 2>/dev/null
 sleep 1
 
-TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+TMPDIR=/data/data/com.termux/files/usr/tmp
 rm -rf "$TMPDIR"/.X11-unix/X* "$TMPDIR"/dbus-* "$TMPDIR"/pulse-* "$HOME"/.cache/sessions/*
 
-# Iniciar VirGL com backend Vulkan (permanece ativo durante toda a sessão)
+# Iniciar servidor gráfico em modo Vulkan (permanece ativo toda a sessão)
 vgl angle=vulkan &
 sleep 2
 
+# Iniciar Termux-X11 e aplicativo Android
 export DISPLAY=:0
-termux-x11 :0 -ac &
+termux-x11 :0 -ac >/dev/null 2>&1 &
 sleep 2
-am start --user 0 -n com.termux.x11/.MainActivity >/dev/null 2>&1 || true
+am start --user 0 -n com.termux.x11/.MainActivity >/dev/null 2>&1
 
-pulseaudio --start --exit-idle-time=-1 2>/dev/null || true
+# Servidor de áudio, correção de acessibilidade e variáveis de ambiente
+pulseaudio --start --exit-idle-time=-1 2>/dev/null
+export NO_AT_BRIDGE=1
 export LANG=pt_BR.UTF-8
 export LANGUAGE=pt_BR.UTF-8
 export LC_ALL=C.UTF-8
@@ -595,43 +613,48 @@ export GALLIUM_DRIVER=llvmpipe
 
 [ -r "$HOME/.Xresources" ] && xrdb "$HOME/.Xresources"
 
+# Inicialização limpa do XFCE (Picom iniciará via autostart)
 dbus-run-session -- startxfce4
 EOF
 chmod +x "$PREFIX/bin/on"
 ```
 
 ### 3. Inicialização do Servidor VNC (`vnc-on`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/vnc-on"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 
 termux-wake-lock
-export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+export TMPDIR=/data/data/com.termux/files/usr/tmp
 export DISPLAY=:1
 
-vncserver -kill :1 >/dev/null 2>&1 || true
+# 1. Limpeza de sockets anteriores
+vncserver -kill :1 >/dev/null 2>&1
 rm -rf "$TMPDIR"/.X11-unix/X1 "$TMPDIR"/dbus-* "$TMPDIR"/pulse-* "$HOME"/.vnc/*.pid "$HOME"/.vnc/*.log
 
-vgl q 2>/dev/null || true
-pkill -9 -f virgl 2>/dev/null || true
-sleep 1
-
+# 2. Iniciar servidor gráfico Vulkan
+vgl q 2>/dev/null
+pkill -9 -f virgl 2>/dev/null
 vgl angle=vulkan &
 sleep 2
+sync
 
-pulseaudio --start --exit-idle-time=-1 2>/dev/null || true
+# 3. Áudio
+pulseaudio --start --exit-idle-time=-1 2>/dev/null
 
+# 4. Iniciar servidor VNC
 vncserver :1 -geometry 1280x720 -depth 24 -localhost no
 echo -e "\n[✓] Servidor VNC iniciado. Conecte seu visualizador em: 127.0.0.1:5901"
+renice -n -10 -p $(pgrep -f vncserver) 2>/dev/null
 EOF
 chmod +x "$PREFIX/bin/vnc-on"
 ```
 
 ### 4. Servidor de Documentação Offline Kiwix (`Kw`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/Kw"
-#!/data/data/com.termux/files/usr/bin/zsh
-setopt local_options nullglob
+#!/data/data/com.termux/files/usr/bin/bash
+shopt -s nullglob
 
 LIBRARY_DIR="$HOME/mi_kiwix_ui"
 LIBRARY_XML="$LIBRARY_DIR/cursos_library.xml"
@@ -647,8 +670,8 @@ command -v fuser >/dev/null 2>&1 && fuser -k "$PORT/tcp" 2>/dev/null || true
 rm -f "$LIBRARY_TMP"
 zims=("$ZIM_PATH"/*.zim)
 
-if (( ${#zims} > 0 )); then
-  echo "[+] Indexando ${#zims} arquivo(s) .zim de $ZIM_PATH..."
+if [ ${#zims[@]} -gt 0 ]; then
+  echo "[+] Indexando ${#zims[@]} arquivo(s) .zim de $ZIM_PATH..."
   for zim in "${zims[@]}"; do
     kiwix-manage "$LIBRARY_TMP" add "$zim"
   done
@@ -672,9 +695,9 @@ chmod +x "$PREFIX/bin/Kw"
 ```
 
 ### 5. Lançador do Servidor UI Python (`Py`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/Py"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 
 PORT=8081
 SERVER_PY="$HOME/mi_ui_python/server.py"
@@ -694,10 +717,10 @@ chmod +x "$PREFIX/bin/Py"
 ```
 
 ### 6. Lançador de Sessão de Repositórios RepoView (`Rp`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/Rp"
-#!/data/data/com.termux/files/usr/bin/zsh
-setopt local_options nullglob
+#!/data/data/com.termux/files/usr/bin/bash
+shopt -s nullglob
 
 PORT=8082
 REPOS_DIR="$HOME/storage/downloads/repos"
@@ -713,13 +736,13 @@ fi
 
 repos=("$REPOS_DIR"/*/)
 
-if (( ${#repos} == 0 )); then
+if [ ${#repos[@]} -eq 0 ]; then
   echo "[!] Nenhum repositório encontrado em $REPOS_DIR"
   exit 1
 fi
 
-echo "[+] Iniciando servidor RepoView na porta $PORT (${#repos} repositórios)..."
-repoview --repo "${repos[1]}" --port "$PORT" > /dev/null 2>&1 &
+echo "[+] Iniciando servidor RepoView na porta $PORT (${#repos[@]} repositórios)..."
+repoview --repo "${repos[0]}" --port "$PORT" > /dev/null 2>&1 &
 SERVER_PID=$!
 sleep 2
 
@@ -738,35 +761,38 @@ chmod +x "$PREFIX/bin/Rp"
 ```
 
 ### 7. Script de Encerramento Limpo (`off`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/off"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 
 termux-wake-unlock
-export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+export TMPDIR=/data/data/com.termux/files/usr/tmp
 
-echo "Encerrando estação de desenvolvimento com segurança..."
+echo "Encerrando estação de desenvolvimento..."
 
-DISPLAY=:0 xfce4-session-logout --logout --fast 2>/dev/null || true
-pkill -TERM -f "xfce4-session|startxfce4|xfwm4|xfdesktop|xfce4-panel|picom" 2>/dev/null || true
-pkill -TERM -f "kiwix-serve|mi_ui_python/server.py|repoview" 2>/dev/null || true
-vncserver -kill :1 >/dev/null 2>&1 || true
-vgl q 2>/dev/null || true
-pulseaudio --kill 2>/dev/null || true
+# 1. Matar ambiente XFCE e Compositor
+killall -9 xfce4-session startxfce4 xfwm4 xfdesktop xfce4-panel picom 2>/dev/null
+pkill -9 -f picom 2>/dev/null
 
-sleep 2
+# 2. Encerrar servidores gráficos (VNC, X11 e Vulkan)
+vncserver -kill :1 >/dev/null 2>&1
+pkill -9 Xvnc 2>/dev/null
+am force-stop com.termux.x11 2>/dev/null
+pkill -9 -f termux-x11 2>/dev/null
+vgl q 2>/dev/null
+pkill -9 -f virgl 2>/dev/null
 
-pkill -9 -f "xfce4-session|startxfce4|xfwm4|xfdesktop|xfce4-panel|picom" 2>/dev/null || true
-pkill -9 Xvnc 2>/dev/null || true
-am force-stop com.termux.x11 2>/dev/null || true
-pkill -9 -f termux-x11 2>/dev/null || true
-pkill -9 -f virgl 2>/dev/null || true
-pkill -9 dbus-daemon 2>/dev/null || true
+# 3. Encerrar daemons de suporte e servidores locais
+killall -9 dbus-daemon 2>/dev/null
+pulseaudio --kill 2>/dev/null
+pkill -9 -f "kiwix-serve" 2>/dev/null
+pkill -9 -f "mi_ui_python/server.py" 2>/dev/null
+pkill -9 -f "repoview" 2>/dev/null
 
-if command -v fuser >/dev/null 2>&1; then
-  fuser -k 8080/tcp 8081/tcp 8082/tcp 2>/dev/null || true
-fi
+# 4. Liberar portas de rede
+command -v fuser >/dev/null 2>&1 && fuser -k 8080/tcp 8081/tcp 8082/tcp 2>/dev/null
 
+# 5. Limpeza de temporários e cache
 rm -rf "$TMPDIR"/.X11-unix/X* "$TMPDIR"/dbus-* "$TMPDIR"/pulse-*
 rm -rf "$HOME"/.vnc/*.pid "$HOME"/.vnc/*.log "$HOME"/.cache/sessions/*
 
@@ -776,9 +802,9 @@ chmod +x "$PREFIX/bin/off"
 ```
 
 ### 8. Script de Limpeza Profunda do Sistema (`clean`)
-```zsh
+```bash
 cat << 'EOF' > "$PREFIX/bin/clean"
-#!/data/data/com.termux/files/usr/bin/zsh
+#!/data/data/com.termux/files/usr/bin/bash
 
 export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
 echo "Iniciando limpeza profunda da Systemic Flow..."
@@ -802,4 +828,4 @@ chmod +x "$PREFIX/bin/clean"
 ---
 
 ## 📜 Licença
-Este projeto é distribuído sob a licença **MIT**. Desenvolvido pela **Systemic Flow**.
+Este projeto é distribuído sob la licença **MIT**. Desenvolvido pela **Systemic Flow**.
