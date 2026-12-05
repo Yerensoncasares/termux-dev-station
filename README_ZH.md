@@ -33,15 +33,15 @@
 
 ## 💡 项目设计哲学与透明度
 
-我们经历过陈旧过时的网络教程、卡顿低效的模拟器，以及动辄安装臃肿 Linux 镜像却导致系统内存与电池迅速耗尽的黑盒自动化脚本。本项目截然不同：**基于 NewTermux / Termux 100% 原生构建**，绝无盲目黑盒操作。
+我们经历过陈旧过时的网络教程、卡顿低效的模拟器，以及动辄安装臃肿 Linux 镜像却导致系统内存与电池迅速耗尽的黑盒自动化脚本。本项目截然不同：**基于 NewTermux / Termux 100% 原生构建**，绝无盲目黑盒操作，也不依赖极易失效的第三方 GPU 包装脚本。
 
 这里没有中间虚拟化损耗，完全依托 Termux 原生生态榨取硬件性能：
 * **Web 与服务端开发：** 完整的 Node.js 与 Python 运行环境，结合 Node-RED 可视化事件驱动流引擎。
 * **Godot 4 原生游戏开发：** 在手机端独立完成游戏工程构建、调试并直接编译签名导出 Android Debug APK，无需依赖 PC。
 * **三位一体离线知识库：** 本地极速检索海量技术文档（DevDocs、MDN、ArchWiki、Godot Docs），并通过 RepoView 离线查阅本地 GitHub 仓库，零网络依赖。
 * **端侧极速云端 AI：** 通过 Google Gemini 驱动的 **Antigravity CLI** 提供终端智能交互助手，推理过程占用 0 MB 本地运行内存。
-* **混合渲染架构：** CPU 软渲染高稳定性 XFCE 桌面，按需为大型 3D 应用提供独立 GPU 硬件加速。
-* **系统占用低于 7 GB：** 模块化精简软件包，搭配专属深度清理脚本，将系统基底长期控制在 6.95 GB 以内。
+* **混合渲染架构：** CPU 软渲染高稳定性 XFCE 桌面，按需为大型 3D 应用提供独立 GPU 硬件加速（`virglrenderer-android`）。
+* **系统占用低于 7 GB：** 模块化精简软件包，搭配专属深度清理脚本，将系统基底长期控制在 7 GB 以内。
 
 ---
 
@@ -63,13 +63,13 @@
 
 ## 📍 目录索引
 
-1. [⚡ 混合图形加速架构 (VirGL + Vulkan + ANGLE)](#-混合图形加速架构-virgl--vulkan--angle)
+1. [⚡ 混合图形加速架构 (原生 VirGL-Android)](#-混合图形加速架构-原生-virgl-android)
 2. [📋 桌面环境与显示服务器选择](#-桌面环境与显示服务器选择)
 3. [🚀 准备工作：配置 NewTermux](#-准备工作配置-newtermux)
 4. [🛠️ 分步安装指南（手动配置）](#️-分步安装指南手动配置)
    * [第 1 阶段：基础系统准备](#第-1-阶段基础系统准备)
-   * [第 2 阶段：软件源、系统工具与 VirGL 图形加速层 (Mali GPU)](#第-2-阶段软件源系统工具与-virgl-图形加速层-mali-gpu)
-   * [第 3 阶段：自主 AI 智能体 (Antigravity CLI)、SSH 密钥与 Shell 环境](#第-3-阶段自主-ai-智能体-antigravity-cli-ssh-密钥与-shell-环境)
+   * [第 2 阶段：软件源、系统工具与原生 GPU 加速](#第-2-阶段软件源系统工具与原生-gpu-加速)
+   * [第 3 阶段：自主 AI 智能体 (Antigravity CLI)、SSH 密钥与 Shell 美化](#第-3-阶段自主-ai-智能体-antigravity-cli-ssh-密钥与-shell-美化)
    * [第 4 阶段：部署 Node-RED 与磁盘清理](#第-4-阶段部署-node-red-与磁盘清理)
    * [第 5 阶段：安装 XFCE 桌面、显示服务器与核心开发套件](#第-5-阶段安装-xfce-桌面显示服务器与核心开发套件)
    * [第 6 阶段：解决幽灵进程查杀问题 (Android 12+)](#第-6-阶段解决幽灵进程查杀问题-android-12)
@@ -83,13 +83,13 @@
 
 ---
 
-## ⚡ 混合图形加速架构 (VirGL + Vulkan + ANGLE)
+## ⚡ 混合图形加速架构 (原生 VirGL-Android)
 
-不同于绝大多数局限于高通骁龙（Adreno/Turnip）平台的方案，本配置通过原生图形转换链路（`VirGL` -> `ANGLE` -> `Vulkan`），在 **ARM Mali GPU**（联发科天玑/曦力、三星猎户座、紫光展锐）上成功实现了**真实 GPU 硬件加速**。
+不同于绝大多数局限于高通骁龙（Adreno/Turnip）平台的方案，本配置直接通过 Termux 官方的 `virglrenderer-android` 服务端，在 **ARM Mali GPU**（联发科天玑/曦力、三星猎户座、紫光展锐）上成功实现了**真实 GPU 硬件加速**，无需任何容易失效的第三方外部包装脚本。
 
 Systemic Flow 高性能表现的核心在于**按需隔离架构**：
 1. 基础桌面环境采用 CPU 软渲染（`llvmpipe`），保证 100% 运行稳定性，彻底根除桌面黑屏、花屏与崩溃闪退（`BadMatch` 错误）。
-2. 仅在启动大型 3D 应用（如 Godot Engine、Blockbench 或 Firefox）时，针对该应用独立挂载 GPU 硬件渲染。
+2. `virgl_test_server_android` 进程在纯净隔离的后台运行（彻底剥离 Mesa 客户端污染变量），**仅**响应大型 3D 应用（如 Godot Engine、Blockbench 或 Firefox）的硬件渲染请求。
 
 该机制在保障高帧率流畅运行的同时，能让设备在持续满载下保持极低温度（约 36 °C）。
 
@@ -110,9 +110,9 @@ Systemic Flow 高性能表现的核心在于**按需隔离架构**：
 
 ## 🚀 准备工作：配置 NewTermux
 
-推荐使用 **[NewTermux](https://github.com/Neo-Termux)** (`arm64-v8a`)，它默认集成了 Zsh 自动建议预测、内置备份/恢复快捷按钮以及现代触控操作体验：
+推荐使用 **[NewTermux](https://github.com/Neo-Termux)** (`arm64-v8a`)，它默认集成了现代 Zsh 提示符、实时命令预测、内置备份/恢复快捷按钮以及现代触控操作体验：
 
-* **为何选择 NewTermux？** 现代化触控界面、专为编程优化的扩展按键栏、原生字体渲染，并完全兼容 `/data/data/com.termux/files/...` 系统路径。
+* **为何选择 NewTermux？** 现代化触控界面、专为编程优化的扩展按键栏、原生字体渲染、开箱即用的 Zsh 提示符与自动建议预测，并完全兼容 `/data/data/com.termux/files/...` 系统路径。
 * **脚本兼容性：** 本指南中所有系统脚本均采用标准 **Bash** 编写（`#!/data/data/com.termux/files/usr/bin/bash`），确保在 NewTermux (Zsh)、原版 Termux 以及 XFCE 图形快捷方式中具备 100% 兼容性。
 
 ---
@@ -130,30 +130,18 @@ apt update && apt full-upgrade -y
 
 ---
 
-### 第 2 阶段：软件源、系统工具与 VirGL 图形加速层 (Mali GPU)
-添加核心社区源（`tur-repo`、`x11-repo`），安装开发工具（包含 `p7zip` 用于免临时文件解压分卷及 `psmisc` 提供 `fuser` 命令）、终端美化工具、Kiwix 工具链，并配置基于 ANGLE 和 Vulkan 的 Mali GPU 加速层：
+### 第 2 阶段：软件源、系统工具与原生 GPU 加速
+添加核心社区源（`tur-repo`、`x11-repo`），安装开发工具（包含 `p7zip` 用于免临时文件解压分卷及 `psmisc` 提供 `fuser` 命令）、终端美化工具、Kiwix 工具链，以及官方原生 `virglrenderer-android` 硬件服务端：
 
 ```bash
 pkg install tur-repo x11-repo -y
 pkg install git unzip p7zip wget curl ripgrep procps psmisc figlet neofetch kiwix-tools android-tools -y
-pkg install virglrenderer virglrenderer-android angle-android vulkan-loader-generic openssl -y
-
-# 1. 移除可能冲突的软件光栅化驱动
-pkg remove '*icd-swrast' 2>/dev/null || true
-
-# 2. 安装 Mesa 的 Vulkan ICD 包装器
-wget -q --show-progress 'https://github.com/ar37-rs/virgl-angle/releases/download/latest/mesa-vulkan-icd-wrapper_25.0.0-1_aarch64.deb'
-dpkg -i mesa-vulkan-icd-wrapper_25.0.0-1_aarch64.deb
-rm -f mesa-vulkan-icd-wrapper_25.0.0-1_aarch64.deb
-
-# 3. 安装 vgl 守护管理工具
-wget -q --show-progress 'https://github.com/ar37-rs/virgl-angle/raw/refs/heads/main/vgl'
-chmod +x vgl && mv vgl "$PREFIX/bin/"
+pkg install virglrenderer-android openssl -y
 ```
 
 ---
 
-### 第 3 阶段：自主 AI 智能体 (Antigravity CLI)、SSH 密钥与 Shell 环境
+### 第 3 阶段：自主 AI 智能体 (Antigravity CLI)、SSH 密钥与 Shell 美化
 
 1. **安装 glibc 依赖并部署 Antigravity CLI：**
    ```bash
@@ -169,10 +157,11 @@ chmod +x vgl && mv vgl "$PREFIX/bin/"
    cat ~/.ssh/id_ed25519.pub
    ```
 
-3. **配置启动环境 (`~/.bashrc` + 无损同步至 NewTermux)：**
-   我们在 `~/.bashrc` 中配置中文语言环境（`zh_CN.UTF-8`）、按需 GPU 别名、禁用无障碍桥接（`NO_AT_BRIDGE=1` 以消除 Godot 启动卡顿）、持久化 SSH 代理及 Firefox 内存安全限制，并将关键别名安全注入 `~/.zshrc`（绝不覆盖 NewTermux 自带的预测和插件）：
+3. **配置启动环境 (`~/.bashrc` 与 `~/.zshrc` 视觉同步)：**
+   我们在 `~/.bashrc`（供 XFCE 与 Bash 脚本使用）中配置中文语言环境（`zh_CN.UTF-8`）、按需 GPU 别名、禁用无障碍桥接（`NO_AT_BRIDGE=1` 以消除 Godot 启动卡顿）、持久化 SSH 代理及 Firefox 内存安全限制，并将 Systemic Flow 启动横幅与核心变量无损追加到 `~/.zshrc`（保留 NewTermux 自带的精美提示符与命令预测）：
 
 ```bash
+# 1. 配置 ~/.bashrc (用于 XFCE 图形终端与 Bash 脚本)
 cat << 'EOF' > ~/.bashrc
 # 语言环境配置：明确指定中文 UTF-8，确保桌面菜单与系统完美汉化
 export LANG=zh_CN.UTF-8
@@ -213,23 +202,49 @@ export TERM=xterm-256color
 
 command -v lsd >/dev/null 2>&1 && alias ls="lsd"
 
-# 非交互式子 Shell 跳过视觉欢迎输出
-[[ $- != *i* ]] && return
-
-clear
-echo 'Systemic Flow Dev Station' | figlet 2>/dev/null || echo 'NewTermux Dev Station'
-neofetch 2>/dev/null || true
+if [[ $- == *i* ]]; then
+  clear
+  echo 'Systemic Flow Dev Station' | figlet 2>/dev/null || echo 'NewTermux Dev Station'
+  neofetch 2>/dev/null || true
+fi
 EOF
 
-# 安全地将核心别名与变量注入 NewTermux (Zsh)，不破坏其原生配置
-if [ -f ~/.zshrc ]; then
-  grep -q "alias gpu=" ~/.zshrc || echo "alias gpu='env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410'" >> ~/.zshrc
-  grep -q "NO_AT_BRIDGE" ~/.zshrc || echo "export NO_AT_BRIDGE=1" >> ~/.zshrc
-  grep -q "MOZ_FORCE_DISABLE_E10S" ~/.zshrc || echo "export MOZ_FORCE_DISABLE_E10S=1" >> ~/.zshrc
-  grep -q "export LANG=" ~/.zshrc || echo "export LANG=zh_CN.UTF-8" >> ~/.zshrc
+# 2. 将 Systemic Flow 横幅与关键变量安全追加到 NewTermux 的 ~/.zshrc，不破坏其原生提示符与预测功能
+if [ -f ~/.zshrc ] && ! grep -q "SYSTEMIC FLOW DEV STATION" ~/.zshrc; then
+cat << 'EOF' >> ~/.zshrc
+
+# === SYSTEMIC FLOW DEV STATION ===
+export LANG=zh_CN.UTF-8
+export LANGUAGE=zh_CN.UTF-8
+export LC_ALL=C.UTF-8
+
+alias gpu='env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410'
+export NO_AT_BRIDGE=1
+export MOZ_FORCE_DISABLE_E10S=1
+export NODE_OPTIONS="--max-old-space-size=512"
+export COLORTERM=truecolor
+export TERM=xterm-256color
+
+mkdir -p "$HOME/.ssh/agent" && chmod 700 "$HOME/.ssh/agent"
+SSH_ENV="$HOME/.ssh/agent/env"
+if [ -f "$SSH_ENV" ]; then
+  . "$SSH_ENV" >/dev/null
+  kill -0 "$SSH_AGENT_PID" 2>/dev/null || { ssh-agent -s | sed 's/^echo/#echo/' > "$SSH_ENV"; chmod 600 "$SSH_ENV"; . "$SSH_ENV" >/dev/null; ssh-add "$HOME/.ssh/id_ed25519" >/dev/null 2>&1; }
+else
+  ssh-agent -s | sed 's/^echo/#echo/' > "$SSH_ENV"; chmod 600 "$SSH_ENV"; . "$SSH_ENV" >/dev/null; ssh-add "$HOME/.ssh/id_ed25519" >/dev/null 2>&1
 fi
 
-source ~/.bashrc
+command -v lsd >/dev/null 2>&1 && alias ls="lsd"
+
+if [[ -o interactive ]]; then
+  clear
+  echo 'Systemic Flow Dev Station' | figlet 2>/dev/null || echo 'NewTermux Dev Station'
+  neofetch 2>/dev/null || true
+fi
+EOF
+fi
+
+source ~/.bashrc 2>/dev/null || true
 ```
 
 ---
@@ -347,7 +362,7 @@ rm -rf ~/assets
 # 禁用 XFCE 自带合成器，由 Picom 接管高级窗口淡入淡出动画
 xfconf-query -c xfwm4 -p /general/use_compositing -s false 2>/dev/null || true
 
-source ~/.bashrc
+source ~/.bashrc 2>/dev/null || true
 ```
 
 #### 3. XFCE 桌面视觉深度调优图文实操（分步截图）
@@ -584,16 +599,16 @@ cat << 'EOF' > "$PREFIX/bin/on"
 termux-wake-lock
 am force-stop com.termux.x11 2>/dev/null
 pkill -9 -f termux-x11 2>/dev/null
-vgl q 2>/dev/null
 pkill -9 -f virgl 2>/dev/null
 pkill -9 -f picom 2>/dev/null
 sleep 1
 
 TMPDIR=/data/data/com.termux/files/usr/tmp
 rm -rf "$TMPDIR"/.X11-unix/X* "$TMPDIR"/dbus-* "$TMPDIR"/pulse-* "$HOME"/.cache/sessions/*
+rm -rf "$TMPDIR"/.virgl_test*
 
-# 启动基于 Vulkan 后端的 VirGL 图形服务 (全会话持续驻留后台)
-vgl angle=vulkan &
+# 启动纯净环境的原生 Android VirGL 服务 (避免被 Mesa 客户端变量污染)
+env -u LIBGL_ALWAYS_SOFTWARE -u GALLIUM_DRIVER -u MESA_GL_VERSION_OVERRIDE -u MESA_EXTENSION_OVERRIDE -u LD_LIBRARY_PATH virgl_test_server_android &
 sleep 2
 
 # 启动 Termux-X11 与 Android 视图容器
@@ -631,11 +646,11 @@ export DISPLAY=:1
 # 1. 清理残留套接字
 vncserver -kill :1 >/dev/null 2>&1
 rm -rf "$TMPDIR"/.X11-unix/X1 "$TMPDIR"/dbus-* "$TMPDIR"/pulse-* "$HOME"/.vnc/*.pid "$HOME"/.vnc/*.log
+rm -rf "$TMPDIR"/.virgl_test*
 
-# 2. 启动 Vulkan 图形后端
-vgl q 2>/dev/null
+# 2. 启动纯净环境的原生 VirGL-Android 硬件加速服务
 pkill -9 -f virgl 2>/dev/null
-vgl angle=vulkan &
+env -u LIBGL_ALWAYS_SOFTWARE -u GALLIUM_DRIVER -u MESA_GL_VERSION_OVERRIDE -u MESA_EXTENSION_OVERRIDE -u LD_LIBRARY_PATH virgl_test_server_android &
 sleep 2
 sync
 
@@ -774,12 +789,11 @@ echo "正在关闭开发工作站并安全释放资源..."
 killall -9 xfce4-session startxfce4 xfwm4 xfdesktop xfce4-panel picom 2>/dev/null
 pkill -9 -f picom 2>/dev/null
 
-# 2. 终止所有图形服务器 (VNC、X11 与 Vulkan/VirGL)
+# 2. 终止所有图形服务器 (VNC、X11 与 VirGL)
 vncserver -kill :1 >/dev/null 2>&1
 pkill -9 Xvnc 2>/dev/null
 am force-stop com.termux.x11 2>/dev/null
 pkill -9 -f termux-x11 2>/dev/null
-vgl q 2>/dev/null
 pkill -9 -f virgl 2>/dev/null
 
 # 3. 关闭后台守护服务与本地文档服务端
@@ -793,7 +807,7 @@ pkill -9 -f "repoview" 2>/dev/null
 command -v fuser >/dev/null 2>&1 && fuser -k 8080/tcp 8081/tcp 8082/tcp 2>/dev/null
 
 # 5. 深度清理临时套接字缓存文件
-rm -rf "$TMPDIR"/.X11-unix/X* "$TMPDIR"/dbus-* "$TMPDIR"/pulse-*
+rm -rf "$TMPDIR"/.X11-unix/X* "$TMPDIR"/dbus-* "$TMPDIR"/pulse-* "$TMPDIR"/.virgl_test*
 rm -rf "$HOME"/.vnc/*.pid "$HOME"/.vnc/*.log "$HOME"/.cache/sessions/*
 
 echo "[✓] 所有服务已安全退出，运行内存已彻底释放。"

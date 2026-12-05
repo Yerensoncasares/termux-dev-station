@@ -33,14 +33,14 @@ Este projeto entrega o melhor de dois mundos: uma **explicação transparente e 
 
 ## 💡 Filosofia do Projeto e Transparência
 
-Percorremos o caminho de testar tutoriais desatualizados, emuladores lentos e scripts de caixa-preta que instalam distribuições Linux infladas, degradando a memória e a bateria do dispositivo sem explicação. Este guia é diferente: **ele roda 100% nativamente no NewTermux / Termux** com zero automações cegas.
+Percorremos o caminho de testar tutoriais desatualizados, emuladores lentos e scripts de caixa-preta que instalam distribuições Linux infladas, degradando a memória e a bateria do dispositivo sem explicação. Este guia é diferente: **ele roda 100% nativamente no NewTermux / Termux** sem automações cegas e sem hacks externos instáveis de GPU.
 
 Não há camadas intermediárias de virtualização. Aproveitamos o ambiente direto do Termux para extrair o desempenho máximo:
 * **Desenvolvimento Web e Servidores:** Ambiente completo com Node.js, Python e automações visuais com Node-RED.
 * **GameDev Nativo com Godot 4:** Criação de projetos e exportação de pacotes APK de depuração diretamente no celular sem necessidade de um PC.
 * **Tríade de Conhecimento Offline:** Acesso local instantâneo a documentação técnica (DevDocs, MDN, ArchWiki, Godot Docs) e repositórios locais do GitHub via RepoView sem internet.
 * **IA Autônoma Apoiada na Nuvem:** Assistência de código no terminal impulsionada pelo Google Gemini via **Antigravity CLI**, consumindo 0 MB de memória RAM local em inferência.
-* **Aceleração Gráfica Híbrida:** Desktop XFCE seguro por CPU combinado com aceleração GPU isolada sob demanda para tarefas 3D pesadas.
+* **Aceleração Gráfica Híbrida:** Desktop XFCE seguro por CPU combinado com aceleração GPU isolada sob demanda (`virglrenderer-android`) para tarefas 3D pesadas.
 * **Ocupação Inferior a 7 GB:** Seleção modular de pacotes junto a um script de limpeza profunda integrado para manter o armazenamento base abaixo dos 7 GB.
 
 ---
@@ -63,13 +63,13 @@ Não há camadas intermediárias de virtualização. Aproveitamos o ambiente dir
 
 ## 📍 Índice de Conteúdos
 
-1. [⚡ Arquitetura Híbrida de Aceleração (VirGL + Vulkan + ANGLE)](#-arquitetura-híbrida-de-aceleração-virgl--vulkan--angle)
+1. [⚡ Arquitetura Híbrida de Aceleração (VirGL-Android Nativo)](#-arquitetura-híbrida-de-aceleração-virgl-android-nativo)
 2. [📋 Ambiente e Servidor Gráfico](#-ambiente-e-servidor-gráfico)
 3. [🚀 Passo Prévio: Preparando o NewTermux](#-passo-prévio-preparando-o-newtermux)
 4. [🛠️ Guia de Instalação Passo a Passo (Manual)](#️-guia-de-instalação-passo-a-passo-manual)
    * [Fase 1: Preparação do Sistema Base](#fase-1-preparação-do-sistema-base)
-   * [Fase 2: Repositórios, Utilitários do Sistema e Camada de Aceleração Gráfica (VirGL)](#fase-2-repositórios-utilitários-do-sistema-e-camada-de-aceleração-gráfica-virgl)
-   * [Fase 3: Assistente de IA Autônomo (Antigravity CLI), Chaves SSH e Ambiente Shell](#fase-3-assistente-de-ia-autônomo-antigravity-cli-chaves-ssh-e-ambiente-shell)
+   * [Fase 2: Repositórios, Utilitários do Sistema e Aceleração GPU Nativa](#fase-2-repositórios-utilitários-do-sistema-e-aceleração-gpu-nativa)
+   * [Fase 3: Assistente de IA Autônomo (Antigravity CLI), Chaves SSH e Design do Shell](#fase-3-assistente-de-ia-autônomo-antigravity-cli-chaves-ssh-e-design-do-shell)
    * [Fase 4: Implantação do Node-RED e Limpeza de Espaço](#fase-4-implantação-do-node-red-e-limpeza-de-espaço)
    * [Fase 5: Instalação do Desktop XFCE, Servidores Gráficos e Suíte de Desenvolvimento](#fase-5-instalação-do-desktop-xfce-servidores-gráficos-e-suíte-de-desenvolvimento)
    * [Fase 6: Solução para o Bloqueio de Processos Fantasma (Android 12+)](#fase-6-solução-para-o-bloqueio-de-processos-fantasma-android-12)
@@ -83,13 +83,13 @@ Não há camadas intermediárias de virtualização. Aproveitamos o ambiente dir
 
 ---
 
-## ⚡ Arquitetura Híbrida de Aceleração (VirGL + Vulkan + ANGLE)
+## ⚡ Arquitetura Híbrida de Aceleração (VirGL-Android Nativo)
 
-Diferente da maioria dos tutoriais limitados estritamente a processadores Qualcomm Snapdragon (Adreno/Turnip), esta configuração ativa a **aceleração gráfica real por GPU em processadores com GPU ARM Mali** (MediaTek Dimensity/Helio, Exynos, Unisoc) por meio de uma cadeia de tradução nativa (`VirGL` -> `ANGLE` -> `Vulkan`).
+Diferente da maioria dos tutoriais limitados estritamente a processadores Qualcomm Snapdragon (Adreno/Turnip), esta configuração ativa a **aceleração gráfica por GPU real em processadores com GPU ARM Mali** (MediaTek Dimensity/Helio, Exynos, Unisoc) diretamente através do servidor oficial `virglrenderer-android` do Termux, sem depender de wrappers externos propensos a falhas.
 
 O pilar do desempenho da Systemic Flow reside no **isolamento sob demanda**:
 1. O ambiente de desktop base é renderizado por software (CPU `llvmpipe`) para garantir estabilidade absoluta, eliminando travamentos e telas pretas (erros `BadMatch`).
-2. O processamento 3D é delegado à GPU de forma isolada **apenas** quando solicitado por aplicativos pesados (como Godot Engine, Blockbench ou Firefox).
+2. O processo `virgl_test_server_android` roda limpo em segundo plano (livre de variáveis de cliente do Mesa) e atende chamadas 3D **apenas** quando solicitado por aplicativos pesados (como Godot Engine, Blockbench ou Firefox).
 
 Essa abordagem mantém altas taxas de quadros quando necessário, enquanto conserva seu dispositivo frio (~36 °C) sob cargas de trabalho contínuas.
 
@@ -110,9 +110,9 @@ Para maximizar a duração da bateria e a multitarefa em dispositivos com recurs
 
 ## 🚀 Passo Prévio: Preparando o NewTermux
 
-Recomendamos o **[NewTermux](https://github.com/Neo-Termux)** (`arm64-v8a`), que já vem pré-configurado com sugestões automáticas no Zsh, botões integrados de backup/restauração e controles táteis modernos:
+Recomendamos o **[NewTermux](https://github.com/Neo-Termux)** (`arm64-v8a`), que já vem pré-configurado com um prompt Zsh moderno, predição de comandos em tempo real, botões integrados de backup/restauração e controles táteis otimizados:
 
-* **Por que o NewTermux?** Interface tátil modernizada, barra de ferramentas com teclas estendidas otimizada para programação, renderização de fontes aprimorada e compatibilidade binária total com os caminhos `/data/data/com.termux/files/...`.
+* **Por que o NewTermux?** Interface tátil modernizada, barra de ferramentas com teclas estendidas otimizada para programação, renderização de fontes aprimorada, prompt Zsh com sugestões automáticas nativas e compatibilidade binária total com os caminhos `/data/data/com.termux/files/...`.
 * **Compatibilidade de Scripts:** Todos os scripts do sistema neste guia usam **Bash** padrão (`#!/data/data/com.termux/files/usr/bin/bash`), garantindo 100% de compatibilidade tanto no NewTermux (Zsh) quanto no Termux clássico e nos lançadores gráficos do XFCE.
 
 ---
@@ -130,30 +130,18 @@ apt update && apt full-upgrade -y
 
 ---
 
-### Fase 2: Repositórios, Utilitários do Sistema e Camada de Aceleração Gráfica (VirGL)
-Adicione os repositórios comunitários essenciais (`tur-repo`, `x11-repo`), ferramentas de desenvolvimento (incluindo `p7zip` para extração de arquivos divididos sem arquivos temporários e `psmisc` para `fuser`), decorações de terminal (`figlet`, `neofetch`), o servidor Kiwix e a camada de tradução Vulkan/ANGLE:
+### Fase 2: Repositórios, Utilitários do Sistema e Aceleração GPU Nativa
+Adicione os repositórios comunitários essenciais (`tur-repo`, `x11-repo`), ferramentas de desenvolvimento (incluindo `p7zip` para extração de arquivos divididos sem arquivos temporários e `psmisc` para `fuser`), decorações de terminal (`figlet`, `neofetch`), o servidor Kiwix e o servidor gráfico oficial `virglrenderer-android`:
 
 ```bash
 pkg install tur-repo x11-repo -y
 pkg install git unzip p7zip wget curl ripgrep procps psmisc figlet neofetch kiwix-tools android-tools -y
-pkg install virglrenderer virglrenderer-android angle-android vulkan-loader-generic openssl -y
-
-# 1. Remover renderizadores por software conflitantes se existirem
-pkg remove '*icd-swrast' 2>/dev/null || true
-
-# 2. Instalar o wrapper de Vulkan para Mesa
-wget -q --show-progress 'https://github.com/ar37-rs/virgl-angle/releases/download/latest/mesa-vulkan-icd-wrapper_25.0.0-1_aarch64.deb'
-dpkg -i mesa-vulkan-icd-wrapper_25.0.0-1_aarch64.deb
-rm -f mesa-vulkan-icd-wrapper_25.0.0-1_aarch64.deb
-
-# 3. Instalar utilitário vgl para gerenciar o servidor gráfico
-wget -q --show-progress 'https://github.com/ar37-rs/virgl-angle/raw/refs/heads/main/vgl'
-chmod +x vgl && mv vgl "$PREFIX/bin/"
+pkg install virglrenderer-android openssl -y
 ```
 
 ---
 
-### Fase 3: Assistente de IA Autônomo (Antigravity CLI), Chaves SSH e Ambiente Shell
+### Fase 3: Assistente de IA Autônomo (Antigravity CLI), Chaves SSH e Design do Shell
 
 1. **Instalar dependências glibc e implantar o Antigravity CLI:**
    ```bash
@@ -169,10 +157,11 @@ chmod +x vgl && mv vgl "$PREFIX/bin/"
    cat ~/.ssh/id_ed25519.pub
    ```
 
-3. **Configurar Ambiente de Inicialização (`~/.bashrc` + Sincronização Segura com o NewTermux):**
-   Configuramos a localização explícita em português (`pt_BR.UTF-8`), o alias de GPU sob demanda, a desativação da ponte de acessibilidade (`NO_AT_BRIDGE=1`), o agente SSH persistente e os limites do Firefox no `~/.bashrc`. Em seguida, injetamos apenas os aliases e variáveis-chave no `~/.zshrc` sem destruir as predições nem os plugins nativos do NewTermux:
+3. **Configurar Ambiente de Inicialização (`~/.bashrc` e Sincronização Visual no `~/.zshrc`):**
+   Configuramos a localização explícita em português (`pt_BR.UTF-8`), o alias de GPU sob demanda, a desativação da ponte de acessibilidade (`NO_AT_BRIDGE=1`), o agente SSH persistente, os limites do Firefox e o banner visual da Systemic Flow em **ambos** os arquivos (`~/.bashrc` para XFCE/Bash e adicionado de forma limpa ao final do `~/.zshrc` para que o NewTermux mantenha seu design e predições nativas junto com nosso banner e aliases):
 
 ```bash
+# 1. Configurar ~/.bashrc (Usado pelo terminal gráfico do XFCE e scripts Bash)
 cat << 'EOF' > ~/.bashrc
 # Localização: Idioma português explícito para que o sistema e menus fiquem traduzidos
 export LANG=pt_BR.UTF-8
@@ -213,23 +202,49 @@ export TERM=xterm-256color
 
 command -v lsd >/dev/null 2>&1 && alias ls="lsd"
 
-# Omitir saudação visual em sub-shells não interativas
-[[ $- != *i* ]] && return
-
-clear
-echo 'Systemic Flow Dev Station' | figlet 2>/dev/null || echo 'NewTermux Dev Station'
-neofetch 2>/dev/null || true
+if [[ $- == *i* ]]; then
+  clear
+  echo 'Systemic Flow Dev Station' | figlet 2>/dev/null || echo 'NewTermux Dev Station'
+  neofetch 2>/dev/null || true
+fi
 EOF
 
-# Expor aliases e variáveis-chave no NewTermux (Zsh) sem quebrar sua configuração nativa
-if [ -f ~/.zshrc ]; then
-  grep -q "alias gpu=" ~/.zshrc || echo "alias gpu='env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410'" >> ~/.zshrc
-  grep -q "NO_AT_BRIDGE" ~/.zshrc || echo "export NO_AT_BRIDGE=1" >> ~/.zshrc
-  grep -q "MOZ_FORCE_DISABLE_E10S" ~/.zshrc || echo "export MOZ_FORCE_DISABLE_E10S=1" >> ~/.zshrc
-  grep -q "export LANG=" ~/.zshrc || echo "export LANG=pt_BR.UTF-8" >> ~/.zshrc
+# 2. Adicionar o banner da Systemic Flow e variáveis-chave ao ~/.zshrc do NewTermux sem apagar seu prompt nem predições
+if [ -f ~/.zshrc ] && ! grep -q "SYSTEMIC FLOW DEV STATION" ~/.zshrc; then
+cat << 'EOF' >> ~/.zshrc
+
+# === SYSTEMIC FLOW DEV STATION ===
+export LANG=pt_BR.UTF-8
+export LANGUAGE=pt_BR.UTF-8
+export LC_ALL=C.UTF-8
+
+alias gpu='env -u LIBGL_ALWAYS_SOFTWARE GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.1COMPAT MESA_GLSL_VERSION_OVERRIDE=410'
+export NO_AT_BRIDGE=1
+export MOZ_FORCE_DISABLE_E10S=1
+export NODE_OPTIONS="--max-old-space-size=512"
+export COLORTERM=truecolor
+export TERM=xterm-256color
+
+mkdir -p "$HOME/.ssh/agent" && chmod 700 "$HOME/.ssh/agent"
+SSH_ENV="$HOME/.ssh/agent/env"
+if [ -f "$SSH_ENV" ]; then
+  . "$SSH_ENV" >/dev/null
+  kill -0 "$SSH_AGENT_PID" 2>/dev/null || { ssh-agent -s | sed 's/^echo/#echo/' > "$SSH_ENV"; chmod 600 "$SSH_ENV"; . "$SSH_ENV" >/dev/null; ssh-add "$HOME/.ssh/id_ed25519" >/dev/null 2>&1; }
+else
+  ssh-agent -s | sed 's/^echo/#echo/' > "$SSH_ENV"; chmod 600 "$SSH_ENV"; . "$SSH_ENV" >/dev/null; ssh-add "$HOME/.ssh/id_ed25519" >/dev/null 2>&1
 fi
 
-source ~/.bashrc
+command -v lsd >/dev/null 2>&1 && alias ls="lsd"
+
+if [[ -o interactive ]]; then
+  clear
+  echo 'Systemic Flow Dev Station' | figlet 2>/dev/null || echo 'NewTermux Dev Station'
+  neofetch 2>/dev/null || true
+fi
+EOF
+fi
+
+source ~/.bashrc 2>/dev/null || true
 ```
 
 ---
@@ -347,7 +362,7 @@ rm -rf ~/assets
 # Desativar compositor nativo do XFCE para que o Picom assuma o controle sem conflitos
 xfconf-query -c xfwm4 -p /general/use_compositing -s false 2>/dev/null || true
 
-source ~/.bashrc
+source ~/.bashrc 2>/dev/null || true
 ```
 
 #### 3. Passo a Passo Visual de Personalização do XFCE (Capturas Etapa por Etapa)
@@ -445,7 +460,7 @@ source ~/.bashrc
 
 </details>
 
-#### 4. Perfil de Blindaje de Memória para o Firefox (`user.js`)
+#### 4. Perfil de Blindagem de Memória para o Firefox (`user.js`)
 ```bash
 for profile in ~/.mozilla/firefox/*.default* ~/.mozilla/firefox/*.default-release*; do
   if [ -d "$profile" ]; then
@@ -542,7 +557,7 @@ for k in 001 002 003 004 005 006 007 008; do
 done
 ```
 
-#### 2. Reconstrução e Extração Eficiente (Zero Arquivos Temporários com 7z)
+#### 2. Reconstrução e Extracción Eficiente (Zero Arquivos Temporários com 7z)
 ```bash
 cd ~/storage/downloads
 
@@ -584,16 +599,16 @@ cat << 'EOF' > "$PREFIX/bin/on"
 termux-wake-lock
 am force-stop com.termux.x11 2>/dev/null
 pkill -9 -f termux-x11 2>/dev/null
-vgl q 2>/dev/null
 pkill -9 -f virgl 2>/dev/null
 pkill -9 -f picom 2>/dev/null
 sleep 1
 
 TMPDIR=/data/data/com.termux/files/usr/tmp
 rm -rf "$TMPDIR"/.X11-unix/X* "$TMPDIR"/dbus-* "$TMPDIR"/pulse-* "$HOME"/.cache/sessions/*
+rm -rf "$TMPDIR"/.virgl_test*
 
-# Iniciar servidor gráfico em modo Vulkan (permanece ativo toda a sessão)
-vgl angle=vulkan &
+# Iniciar VirGL nativo do Android com ambiente 100% limpo (sem variáveis de cliente Mesa)
+env -u LIBGL_ALWAYS_SOFTWARE -u GALLIUM_DRIVER -u MESA_GL_VERSION_OVERRIDE -u MESA_EXTENSION_OVERRIDE -u LD_LIBRARY_PATH virgl_test_server_android &
 sleep 2
 
 # Iniciar Termux-X11 e aplicativo Android
@@ -631,11 +646,11 @@ export DISPLAY=:1
 # 1. Limpeza de sockets anteriores
 vncserver -kill :1 >/dev/null 2>&1
 rm -rf "$TMPDIR"/.X11-unix/X1 "$TMPDIR"/dbus-* "$TMPDIR"/pulse-* "$HOME"/.vnc/*.pid "$HOME"/.vnc/*.log
+rm -rf "$TMPDIR"/.virgl_test*
 
-# 2. Iniciar servidor gráfico Vulkan
-vgl q 2>/dev/null
+# 2. Iniciar servidor gráfico nativo VirGL-Android com ambiente limpo
 pkill -9 -f virgl 2>/dev/null
-vgl angle=vulkan &
+env -u LIBGL_ALWAYS_SOFTWARE -u GALLIUM_DRIVER -u MESA_GL_VERSION_OVERRIDE -u MESA_EXTENSION_OVERRIDE -u LD_LIBRARY_PATH virgl_test_server_android &
 sleep 2
 sync
 
@@ -774,12 +789,11 @@ echo "Encerrando estação de desenvolvimento..."
 killall -9 xfce4-session startxfce4 xfwm4 xfdesktop xfce4-panel picom 2>/dev/null
 pkill -9 -f picom 2>/dev/null
 
-# 2. Encerrar servidores gráficos (VNC, X11 e Vulkan)
+# 2. Encerrar servidores gráficos (VNC, X11 e VirGL)
 vncserver -kill :1 >/dev/null 2>&1
 pkill -9 Xvnc 2>/dev/null
 am force-stop com.termux.x11 2>/dev/null
 pkill -9 -f termux-x11 2>/dev/null
-vgl q 2>/dev/null
 pkill -9 -f virgl 2>/dev/null
 
 # 3. Encerrar daemons de suporte e servidores locais
@@ -793,7 +807,7 @@ pkill -9 -f "repoview" 2>/dev/null
 command -v fuser >/dev/null 2>&1 && fuser -k 8080/tcp 8081/tcp 8082/tcp 2>/dev/null
 
 # 5. Limpeza de temporários e cache
-rm -rf "$TMPDIR"/.X11-unix/X* "$TMPDIR"/dbus-* "$TMPDIR"/pulse-*
+rm -rf "$TMPDIR"/.X11-unix/X* "$TMPDIR"/dbus-* "$TMPDIR"/pulse-* "$TMPDIR"/.virgl_test*
 rm -rf "$HOME"/.vnc/*.pid "$HOME"/.vnc/*.log "$HOME"/.cache/sessions/*
 
 echo "[✓] Tudo encerrado e limpo. Memória RAM liberada."
@@ -828,4 +842,4 @@ chmod +x "$PREFIX/bin/clean"
 ---
 
 ## 📜 Licença
-Este projeto é distribuído sob la licença **MIT**. Desenvolvido pela **Systemic Flow**.
+Este projeto é distribuído sob a licença **MIT**. Desenvolvido pela **Systemic Flow**.
